@@ -3,21 +3,24 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080b18">
-<title>RM CHAT | وب‌سایت رسمی</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080914">
+<title>RM CHAT | دستیار هوشمند</title>
+
 <style>
 :root{
- --bg:#080b18;
- --panel:rgba(17,23,43,.9);
+ --bg:#070914;
+ --panel:rgba(15,20,39,.88);
  --text:#f4f6ff;
- --muted:#aab4ca;
+ --muted:#aab3c9;
  --cyan:#00e5ff;
+ --purple:#a855f7;
+ --pink:#ff4da6;
  --border:rgba(255,255,255,.13);
 }
 body.day{
- --bg:#f1f5fc;
- --panel:rgba(255,255,255,.94);
+ --bg:#eef3fc;
+ --panel:rgba(255,255,255,.92);
  --text:#172033;
  --muted:#59657c;
  --border:rgba(0,0,0,.12);
@@ -29,29 +32,47 @@ body{
  background:var(--bg);
  color:var(--text);
  font-family:Tahoma,Arial,sans-serif;
- transition:background .3s,color .3s;
  overflow-x:hidden;
+ transition:.3s;
 }
 #matrix{
  position:fixed;
  inset:0;
  width:100%;
  height:100%;
- z-index:-2;
+ z-index:-3;
  pointer-events:none;
 }
 .overlay{
  position:fixed;
  inset:0;
- z-index:-1;
+ z-index:-2;
  pointer-events:none;
- background:rgba(4,7,18,.78);
+ background:rgba(4,6,18,.78);
 }
 body.day .overlay{background:rgba(240,245,255,.82)}
+.glow{
+ position:fixed;
+ width:300px;
+ height:300px;
+ border-radius:50%;
+ filter:blur(110px);
+ opacity:.13;
+ z-index:-1;
+ pointer-events:none;
+ background:#00d9ff;
+ top:15%;
+ right:-100px;
+}
+.glow.two{
+ background:#a855f7;
+ top:55%;
+ left:-120px;
+}
 header{
  position:sticky;
  top:0;
- z-index:10;
+ z-index:20;
  display:flex;
  justify-content:space-between;
  align-items:center;
@@ -59,7 +80,25 @@ header{
  padding:13px 5%;
  background:var(--panel);
  border-bottom:1px solid var(--border);
- backdrop-filter:blur(16px);
+ backdrop-filter:blur(18px);
+}
+.header-left{
+ display:flex;
+ align-items:center;
+ gap:15px;
+}
+.clock{
+ direction:ltr;
+ text-align:center;
+ min-width:90px;
+ padding:8px 11px;
+ border:1px solid var(--border);
+ border-radius:11px;
+ background:rgba(0,229,255,.06);
+ color:var(--cyan);
+ font-size:17px;
+ font-weight:bold;
+ font-variant-numeric:tabular-nums;
 }
 .logo{
  color:var(--cyan);
@@ -71,29 +110,31 @@ header{
 nav{
  display:flex;
  align-items:center;
- gap:8px;
- flex-wrap:wrap;
+ gap:5px;
 }
 nav a{
  color:var(--text);
  text-decoration:none;
  font-size:12px;
- padding:10px 12px;
- border-radius:10px;
+ padding:10px;
+ border-radius:9px;
  transition:.2s;
 }
-nav a:hover{background:rgba(0,229,255,.12);color:var(--cyan)}
+nav a:hover{
+ color:var(--cyan);
+ background:#00e5ff15;
+}
 button,a{font-family:inherit}
 .settings-btn,.primary{
  border:0;
  border-radius:11px;
  padding:11px 15px;
- background:linear-gradient(110deg,#00e5ff,#8b5cf6);
- color:#06111b;
+ background:linear-gradient(110deg,#00e5ff,#a855f7);
+ color:#07101b;
  font-weight:bold;
  cursor:pointer;
- transition:.2s;
  text-decoration:none;
+ transition:.2s;
 }
 .settings-btn:hover,.primary:hover{
  transform:translateY(-2px);
@@ -101,8 +142,8 @@ button,a{font-family:inherit}
 }
 .hero{
  text-align:center;
- padding:105px 20px 85px;
- min-height:490px;
+ padding:115px 20px 105px;
+ min-height:560px;
  display:flex;
  flex-direction:column;
  align-items:center;
@@ -113,147 +154,185 @@ button,a{font-family:inherit}
  border:1px solid var(--cyan);
  background:#00e5ff12;
  border-radius:30px;
- padding:9px 16px;
+ padding:9px 17px;
  font-size:13px;
 }
 h1{
- font-size:clamp(43px,9vw,78px);
- margin:23px 0 12px;
+ font-size:clamp(43px,9vw,82px);
+ margin:25px 0 12px;
  letter-spacing:3px;
 }
 .gradient{
- background:linear-gradient(90deg,#00e5ff,#a855f7,#ff4da6);
+ background:linear-gradient(90deg,#00e5ff,#a855f7,#ff4da6,#00ff99);
  background-clip:text;
  -webkit-background-clip:text;
  color:transparent;
 }
 .hero p{
- max-width:650px;
+ max-width:680px;
  color:var(--muted);
- line-height:2.2;
+ line-height:2.3;
  font-size:15px;
 }
 .buttons{
  display:flex;
- gap:12px;
+ gap:13px;
  flex-wrap:wrap;
  justify-content:center;
- margin-top:20px;
+ margin-top:23px;
 }
 .secondary{
- padding:11px 16px;
+ padding:11px 17px;
  border:1px solid var(--border);
  border-radius:11px;
  color:var(--text);
  text-decoration:none;
  background:var(--panel);
 }
-section{padding:55px 7%}
+section{padding:75px 7%}
 .heading{
  text-align:center;
- font-size:28px;
+ font-size:29px;
  margin:0 0 12px;
 }
 .sub{
  text-align:center;
  color:var(--muted);
  line-height:2;
- margin:0 auto 30px;
+ margin:0 auto 38px;
 }
 .about{
- max-width:850px;
+ max-width:900px;
  margin:auto;
- padding:28px;
+ padding:30px;
  border-radius:20px;
  background:var(--panel);
  border:1px solid var(--border);
- line-height:2.4;
+ line-height:2.5;
  color:var(--muted);
+ box-shadow:0 0 30px #00e5ff0a;
 }
 .about strong{color:var(--cyan)}
 .cards{
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:16px;
+ gap:18px;
 }
 .card{
- padding:23px;
+ padding:25px;
  border:1px solid var(--border);
  background:var(--panel);
- border-radius:17px;
+ border-radius:18px;
  transition:.25s;
 }
 .card:hover{
- transform:translateY(-5px);
+ transform:translateY(-6px);
  border-color:var(--cyan);
+ box-shadow:0 8px 25px #00e5ff15;
 }
-.card .emoji{font-size:29px}
-.card h3{margin:12px 0}
-.card p{color:var(--muted);font-size:14px;line-height:2}
+.card .emoji{font-size:31px}
+.card h3{margin:14px 0 10px}
+.card p{
+ color:var(--muted);
+ font-size:14px;
+ line-height:2.1;
+}
 .news{
+ max-width:900px;
+ margin:auto;
+ display:grid;
+ gap:17px;
+}
+.news-item{
+ padding:23px;
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:17px;
+ transition:.2s;
+}
+.news-item:hover{border-color:var(--purple)}
+.news-item small{color:var(--cyan)}
+.news-item h3{margin:12px 0}
+.news-item p{
+ color:var(--muted);
+ line-height:2.2;
+ margin-bottom:0;
+}
+.contact-grid{
  max-width:850px;
  margin:auto;
  display:grid;
- gap:15px;
+ grid-template-columns:1fr 1fr;
+ gap:20px;
 }
-.news-item{
- padding:21px;
- background:var(--panel);
- border:1px solid var(--border);
- border-radius:16px;
-}
-.news-item small{color:var(--cyan)}
-.news-item h3{margin:10px 0}
-.news-item p{color:var(--muted);line-height:2;margin-bottom:0}
-.download-box{
- max-width:700px;
- margin:auto;
- padding:35px 20px;
+.contact-card{
  text-align:center;
+ padding:32px 20px;
  border:1px solid var(--border);
  background:var(--panel);
  border-radius:20px;
+ transition:.25s;
 }
-.download-box p{color:var(--muted);line-height:2}
-.coming{
+.contact-card:hover{
+ transform:translateY(-5px);
+ border-color:var(--cyan);
+}
+.contact-icon{font-size:42px}
+.contact-card h3{margin:14px 0}
+.contact-card p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:2;
+}
+.contact-card a{
  display:inline-block;
- padding:12px 22px;
- border-radius:12px;
- color:#07111d;
- font-weight:bold;
+ margin-top:12px;
+ padding:12px 23px;
+ border-radius:11px;
  background:linear-gradient(110deg,#00e5ff,#a855f7);
-}
-.channels{
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:12px;
-}
-.channels a{
- padding:12px 19px;
- border-radius:12px;
- color:#06111b;
- background:linear-gradient(110deg,#00e5ff,#8b5cf6);
+ color:#07101b;
  text-decoration:none;
  font-weight:bold;
 }
+.download-box{
+ max-width:750px;
+ margin:auto;
+ padding:40px 22px;
+ text-align:center;
+ border:1px solid var(--border);
+ background:var(--panel);
+ border-radius:22px;
+}
+.download-box .big-icon{font-size:55px}
+.download-box p{
+ color:var(--muted);
+ line-height:2.2;
+}
+.coming{
+ display:inline-block;
+ padding:13px 25px;
+ border-radius:12px;
+ color:#07101b;
+ font-weight:bold;
+ background:linear-gradient(110deg,#00e5ff,#a855f7);
+}
 footer{
  text-align:center;
- padding:28px 15px;
+ padding:35px 15px;
  border-top:1px solid var(--border);
  color:var(--muted);
- line-height:2;
+ line-height:2.4;
 }
 .settings-panel{
  display:none;
  position:fixed;
- z-index:30;
- top:76px;
+ z-index:40;
+ top:78px;
  left:15px;
  width:min(300px,calc(100% - 30px));
  padding:20px;
  border:1px solid var(--border);
- border-radius:17px;
+ border-radius:18px;
  background:var(--panel);
  backdrop-filter:blur(20px);
  box-shadow:0 15px 40px #0005;
@@ -261,8 +340,8 @@ footer{
 .settings-panel.open{display:block}
 .panel-head{
  display:flex;
- align-items:center;
  justify-content:space-between;
+ align-items:center;
  margin-bottom:12px;
 }
 .panel-head h3{margin:0}
@@ -272,7 +351,6 @@ footer{
  color:var(--text);
  font-size:27px;
  cursor:pointer;
- padding:0 5px;
 }
 .setting-row{
  display:flex;
@@ -290,36 +368,56 @@ footer{
  padding:9px 12px;
  cursor:pointer;
 }
-@media(max-width:700px){
+@media(max-width:750px){
  header{padding:12px 4%;flex-wrap:wrap}
- nav{order:3;width:100%;justify-content:center}
+ .header-left{flex:1}
+ nav{
+  order:3;
+  width:100%;
+  justify-content:center;
+  flex-wrap:wrap;
+ }
  nav a{padding:8px;font-size:11px}
- .hero{padding:75px 18px;min-height:450px}
- section{padding:45px 5%}
- .heading{font-size:24px}
+ .hero{padding:80px 18px;min-height:480px}
+ section{padding:55px 5%}
+ .heading{font-size:25px}
+}
+@media(max-width:450px){
+ .contact-grid{grid-template-columns:1fr}
+ .logo{font-size:20px}
+ .clock{font-size:15px;min-width:78px}
 }
 </style>
 </head>
-<body>
 
+<body>
 <canvas id="matrix"></canvas>
 <div class="overlay"></div>
+<div class="glow"></div>
+<div class="glow two"></div>
 
 <header>
- <div class="logo">RM CHAT</div>
+ <div class="header-left">
+  <div class="clock" id="clock">00:00:00</div>
+  <div class="logo">RM CHAT</div>
+ </div>
+
  <nav>
   <a href="#home">خانه</a>
-  <a href="#about">درباره هوش مصنوعی</a>
-  <a href="#news">اخبار تازه</a>
+  <a href="#about">درباره ما</a>
+  <a href="#features">امکانات</a>
+  <a href="#news">اخبار</a>
+  <a href="#contact">ارتباط</a>
   <a href="#download">دریافت برنامه</a>
  </nav>
+
  <button class="settings-btn" id="settingsButton">⚙ تنظیمات</button>
 </header>
 
 <div class="settings-panel" id="settingsPanel">
  <div class="panel-head">
   <h3>تنظیمات سایت</h3>
-  <button class="close-btn" id="closeSettings" aria-label="بستن">×</button>
+  <button class="close-btn" id="closeSettings">×</button>
  </div>
  <div class="setting-row">
   <span>حالت نمایش</span>
@@ -331,133 +429,217 @@ footer{
  </div>
 </div>
 
-<audio id="welcomeAudio" src="welcome.mp3" loop preload="auto"></audio>
+<audio id="welcomeAudio" src="welcome.mp3" preload="auto" loop></audio>
 
 <main>
- <section class="hero" id="home">
-  <div class="tag">دستیار هوشمند فارسی</div>
-  <h1><span class="gradient">RM CHAT</span></h1>
+
+<section class="hero" id="home">
+ <div class="tag">● دستیار هوشمند فارسی</div>
+ <h1><span class="gradient">RM CHAT</span></h1>
+ <p>
+  به دنیای RM CHAT خوش آمدید؛ یک دستیار هوشمند برای پاسخ به پرسش‌ها،
+  یادگیری، نویسندگی، برنامه‌نویسی و ایده‌پردازی.
+  اینجا می‌توانید موضوعات مختلف را بررسی کنید و پاسخ پرسش‌هایتان را پیدا کنید.
+ </p>
+ <div class="buttons">
+  <a class="primary" href="#about">درباره RM CHAT</a>
+  <a class="secondary" href="#news">اخبار تازه</a>
+ </div>
+</section>
+
+<section id="about">
+ <h2 class="heading">درباره RM CHAT</h2>
+ <p class="sub">با دستیار هوشمند RM CHAT بیشتر آشنا شوید</p>
+
+ <div class="about">
+  <strong>سلام! من RM CHAT هستم.</strong>
+  <br>
+  من یک دستیار هوشمند مبتنی بر هوش مصنوعی هستم که اینجا هستم
+  تا در دنیای اطلاعات، همراه و کمک‌کننده شما باشم.
+  هدف من ساده است: پاسخ به سؤال‌های شما، کمک به حل مسائل
+  و همراهی در مسیر خلاقیت و یادگیری.
+  <br><br>
+
+  <strong>من چه کارهایی می‌توانم انجام دهم؟</strong>
+  <br>
+  • <strong>پاسخ به پرسش‌ها:</strong>
+  از مسائل علمی و تاریخی تا دانستنی‌های روزمره.
+  <br>
+  • <strong>نویسندگی و خلاقیت:</strong>
+  کمک برای نوشتن مقاله، ایمیل، داستان و متن‌های شبکه‌های اجتماعی.
+  <br>
+  • <strong>برنامه‌نویسی و تکنولوژی:</strong>
+  کمک در نوشتن کد، رفع خطا و یادگیری زبان‌های برنامه‌نویسی.
+  <br>
+  • <strong>ترجمه و یادگیری زبان:</strong>
+  ترجمه متن‌ها و کمک به تقویت مهارت‌های زبانی.
+  <br>
+  • <strong>تحلیل و خلاصه‌سازی:</strong>
+  بررسی و خلاصه کردن متن‌ها و مطالب پیچیده.
+  <br><br>
+
+  <strong>چرا RM CHAT؟</strong>
+  <br>
+  هدف من فقط ارائه پاسخ نیست؛ بلکه ایجاد تجربه‌ای تعاملی،
+  کاربردی و قابل اعتماد برای یادگیری، حل مسئله و کشف ایده‌های تازه است.
+  <br><br>
+
+  <strong>بیایید با هم شروع کنیم!</strong>
+  هر سؤال یا پروژه‌ای دارید، مطرح کنید. من آماده‌ام کمک کنم.
+ </div>
+</section>
+
+<section id="features">
+ <h2 class="heading">امکانات RM CHAT</h2>
+ <p class="sub">یک دستیار برای کارهای مختلف</p>
+
+ <div class="cards">
+  <div class="card">
+   <div class="emoji">💬</div>
+   <h3>پاسخ به پرسش‌ها</h3>
+   <p>پرسش‌های علمی، تاریخی، عمومی و روزمره خود را مطرح کنید.</p>
+  </div>
+  <div class="card">
+   <div class="emoji">✍️</div>
+   <h3>نویسندگی و خلاقیت</h3>
+   <p>برای نوشتن مقاله، داستان، پیام و متن‌های گوناگون کمک بگیرید.</p>
+  </div>
+  <div class="card">
+   <div class="emoji">💻</div>
+   <h3>برنامه‌نویسی</h3>
+   <p>در یادگیری برنامه‌نویسی و بررسی خطاهای کد کمک بگیرید.</p>
+  </div>
+  <div class="card">
+   <div class="emoji">🌐</div>
+   <h3>ترجمه زبان</h3>
+   <p>متن‌های خود را به زبان‌های مختلف ترجمه کنید.</p>
+  </div>
+  <div class="card">
+   <div class="emoji">📚</div>
+   <h3>آموزش و یادگیری</h3>
+   <p>موضوعات آموزشی را ساده‌تر بررسی و یاد بگیرید.</p>
+  </div>
+  <div class="card">
+   <div class="emoji">🧠</div>
+   <h3>تحلیل و خلاصه‌سازی</h3>
+   <p>برای فهم بهتر متن‌ها و مطالب پیچیده از RM کمک بگیرید.</p>
+  </div>
+ </div>
+</section>
+
+<section id="news">
+ <h2 class="heading">اخبار تازه RM CHAT</h2>
+ <p class="sub">جدیدترین اطلاعیه‌ها و اتفاقات پروژه</p>
+
+ <div class="news">
+  <article class="news-item">
+   <small>اطلاعیه رسمی</small>
+   <h3>🌟 راه‌اندازی وب‌سایت رسمی RM CHAT</h3>
+   <p>وب‌سایت رسمی RM CHAT برای معرفی برنامه و اطلاع‌رسانی راه‌اندازی شد.</p>
+  </article>
+
+  <article class="news-item">
+   <small>توسعه پروژه</small>
+   <h3>🚀 توسعه و بهبود RM CHAT</h3>
+   <p>تلاش می‌کنیم امکانات و تجربه استفاده از RM CHAT را در نسخه‌های آینده بهتر کنیم.</p>
+  </article>
+
+  <article class="news-item">
+   <small>اطلاعیه انتشار</small>
+   <h3>📱 انتشار نسخه اندروید</h3>
+   <p>خبرهای مربوط به انتشار نسخه اندروید از طریق وب‌سایت و کانال‌های رسمی اعلام خواهد شد.</p>
+  </article>
+ </div>
+</section>
+
+<section id="contact">
+ <h2 class="heading">ارتباط با ما</h2>
+ <p class="sub">از طریق کانال‌های رسمی RM CHAT همراه ما باشید</p>
+
+ <div class="contact-grid">
+  <div class="contact-card">
+   <div class="contact-icon">💬</div>
+   <h3>کانال روبیکا</h3>
+   <p>برای دنبال کردن اخبار، اطلاعیه‌ها و تازه‌ترین اتفاقات RM CHAT</p>
+   <a href="https://rubika.ir/RMCHATKANAL" target="_blank" rel="noopener">
+    ورود به کانال روبیکا
+   </a>
+  </div>
+
+  <div class="contact-card">
+   <div class="contact-icon">📨</div>
+   <h3>کانال بله</h3>
+   <p>اطلاع از خبرها و مطالب رسمی پروژه RM CHAT</p>
+   <a href="https://ble.ir/RMCHATKANAL" target="_blank" rel="noopener">
+    ورود به کانال بله
+   </a>
+  </div>
+ </div>
+</section>
+
+<section id="download">
+ <h2 class="heading">دریافت RM CHAT</h2>
+ <p class="sub">به‌زودی نسخه اندروید برنامه منتشر می‌شود</p>
+
+ <div class="download-box">
+  <div class="big-icon">📲</div>
+  <h2>RM CHAT برای اندروید</h2>
   <p>
-   به دنیای RM CHAT خوش آمدید؛ جایی برای پرسیدن سؤال،
-   یادگیری، نوشتن، ایده‌پردازی و گفت‌وگو با هوش مصنوعی.
-   تجربه‌ای ساده و فارسی برای استفاده روزمره.
+   نسخه اندروید RM CHAT پس از آماده‌سازی و انتشار رسمی،
+   از طریق فروشگاه مایکت در دسترس کاربران قرار خواهد گرفت.
   </p>
-  <div class="buttons">
-   <a class="primary" href="#about">درباره RM CHAT</a>
-   <a class="secondary" href="#news">مشاهده اخبار تازه</a>
-  </div>
- </section>
+  <span class="coming">به‌زودی در مایکت</span>
+ </div>
+</section>
 
- <section id="about">
-  <h2 class="heading">درباره هوش مصنوعی RM CHAT</h2>
-  <p class="sub">آشنایی با دستیار هوشمند RM CHAT</p>
-  <div class="about">
-   <strong>RM CHAT</strong> یک دستیار گفت‌وگوی هوشمند است که برای
-   کمک به کاربران در موضوعات مختلف طراحی شده است.
-   <br>
-   می‌توانید سؤال‌های خود را مطرح کنید، درباره موضوعات علمی و عمومی
-   اطلاعات بگیرید، برای نوشتن متن کمک بگیرید و ایده‌های تازه پیدا کنید.
-   <br>
-   هدف RM CHAT فراهم کردن تجربه‌ای ساده، کاربردی و فارسی از
-   گفت‌وگو با هوش مصنوعی و توسعه امکانات آن در نسخه‌های آینده است.
-  </div>
- </section>
-
- <section>
-  <h2 class="heading">امکانات RM CHAT</h2>
-  <p class="sub">هوش مصنوعی برای پرسش‌ها و کارهای روزمره</p>
-  <div class="cards">
-   <div class="card">
-    <div class="emoji">💬</div>
-    <h3>پاسخ به پرسش‌ها</h3>
-    <p>سؤال‌های خود را بپرسید و پاسخ‌های قابل فهم دریافت کنید.</p>
-   </div>
-   <div class="card">
-    <div class="emoji">✍️</div>
-    <h3>نوشتن متن</h3>
-    <p>برای نوشتن پیام، متن و توضیحات از دستیار کمک بگیرید.</p>
-   </div>
-   <div class="card">
-    <div class="emoji">📚</div>
-    <h3>یادگیری</h3>
-    <p>موضوعات آموزشی و علمی را ساده‌تر بررسی کنید.</p>
-   </div>
-   <div class="card">
-    <div class="emoji">💡</div>
-    <h3>ایده‌های تازه</h3>
-    <p>برای پروژه‌ها و کارهای خلاقانه ایده‌پردازی کنید.</p>
-   </div>
-  </div>
- </section>
-
- <section id="news">
-  <h2 class="heading">آخرین اخبار RM CHAT</h2>
-  <p class="sub">تازه‌ترین اطلاعیه‌ها و اتفاقات پروژه</p>
-  <div class="news">
-   <article class="news-item">
-    <small>اطلاعیه رسمی</small>
-    <h3>🌟 راه‌اندازی وب‌سایت رسمی RM CHAT</h3>
-    <p>وب‌سایت رسمی RM CHAT برای معرفی برنامه و انتشار اطلاعیه‌ها راه‌اندازی شد.</p>
-   </article>
-   <article class="news-item">
-    <small>توسعه پروژه</small>
-    <h3>🚀 بهبود و توسعه RM CHAT</h3>
-    <p>توسعه و بهبود تجربه کاربری از برنامه‌های آینده پروژه است.</p>
-   </article>
-   <article class="news-item">
-    <small>اطلاعیه انتشار</small>
-    <h3>📱 انتشار نسخه اندروید</h3>
-    <p>اطلاعات مربوط به انتشار نسخه اندروید در همین بخش اعلام خواهد شد.</p>
-   </article>
-  </div>
- </section>
-
- <section id="download">
-  <h2 class="heading">دریافت RM CHAT</h2>
-  <p class="sub">به‌زودی نسخه اندروید در دسترس قرار می‌گیرد</p>
-  <div class="download-box">
-   <div style="font-size:48px">📲</div>
-   <h2>RM CHAT برای اندروید</h2>
-   <p>نسخه برنامه پس از آماده شدن و انتشار رسمی، از طریق مایکت قابل دریافت خواهد بود.</p>
-   <span class="coming">به‌زودی در مایکت</span>
-  </div>
- </section>
-
- <section id="channels">
-  <h2 class="heading">کانال‌های رسمی</h2>
-  <p class="sub">برای دنبال کردن اطلاعیه‌های RM CHAT</p>
-  <div class="channels">
-   <a href="https://rubika.ir/RMCHATKANAL" target="_blank" rel="noopener">روبیکا</a>
-   <a href="https://ble.ir/RMCHATKANAL" target="_blank" rel="noopener">بله</a>
-  </div>
- </section>
 </main>
 
 <footer>
- <strong>RM CHAT</strong><br>
+ <strong style="color:var(--cyan)">RM CHAT</strong><br>
  وب‌سایت رسمی دستیار هوشمند RM CHAT<br>
  © تمامی حقوق محفوظ است.
 </footer>
 
 <script>
-/* پس زمینه متحرک */
+/* ساعت زنده دستگاه */
+const clock=document.getElementById("clock");
+function updateClock(){
+ const now=new Date();
+ clock.textContent=now.toLocaleTimeString("fa-IR",{
+  hour:"2-digit",
+  minute:"2-digit",
+  second:"2-digit",
+  hour12:false
+ });
+}
+updateClock();
+setInterval(updateClock,1000);
+
+/* ماتریکس رنگی و آرام */
 const canvas=document.getElementById("matrix");
 const ctx=canvas.getContext("2d");
 const chars="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
-const colors=["#00e5ff","#a855f7","#ff4da6","#00ff99","#ffb000","#5b8cff"];
-let columns=[],w=0,h=0,size=15;
+const colors=[
+ "#00e5ff","#a855f7","#ff4da6",
+ "#00ff99","#ffb000","#5b8cff"
+];
+let columns=[];
+let w=0,h=0;
+const size=16;
 
 function resize(){
  const ratio=Math.min(window.devicePixelRatio||1,2);
- w=innerWidth;h=innerHeight;
+ w=window.innerWidth;
+ h=window.innerHeight;
  canvas.width=w*ratio;
  canvas.height=h*ratio;
  canvas.style.width=w+"px";
  canvas.style.height=h+"px";
  ctx.setTransform(ratio,0,0,ratio,0,0);
+
  columns=Array.from({length:Math.ceil(w/size)},()=>({
   y:Math.random()*h/size,
-  speed:.3+Math.random()*.8,
+  speed:.12+Math.random()*.25,
   color:colors[Math.floor(Math.random()*colors.length)]
  }));
 }
@@ -465,20 +647,22 @@ window.addEventListener("resize",resize);
 resize();
 
 function animate(){
- ctx.fillStyle="rgba(5,8,20,.13)";
+ ctx.fillStyle="rgba(5,8,20,.075)";
  ctx.fillRect(0,0,w,h);
  ctx.font=size+"px monospace";
+
  columns.forEach((c,i)=>{
   const y=c.y*size;
   ctx.fillStyle=c.color;
   ctx.shadowColor=c.color;
-  ctx.shadowBlur=8;
+  ctx.shadowBlur=6;
   ctx.fillText(chars[Math.floor(Math.random()*chars.length)],i*size,y);
   ctx.shadowBlur=0;
+
   c.y+=c.speed;
-  if(y>h && Math.random()>.97){
+  if(y>h && Math.random()>.985){
    c.y=0;
-   c.speed=.3+Math.random()*.8;
+   c.speed=.12+Math.random()*.25;
    c.color=colors[Math.floor(Math.random()*colors.length)];
   }
  });
@@ -486,7 +670,7 @@ function animate(){
 }
 animate();
 
-/* پنل تنظیمات */
+/* تنظیمات پنل */
 const panel=document.getElementById("settingsPanel");
 const settingsButton=document.getElementById("settingsButton");
 const closeButton=document.getElementById("closeSettings");
@@ -497,72 +681,93 @@ settingsButton.addEventListener("click",()=>{
 closeButton.addEventListener("click",()=>{
  panel.classList.remove("open");
 });
-document.addEventListener("click",(event)=>{
- if(!panel.contains(event.target) && !settingsButton.contains(event.target)){
+document.addEventListener("click",event=>{
+ if(!panel.contains(event.target)&&!settingsButton.contains(event.target)){
   panel.classList.remove("open");
  }
 });
-document.addEventListener("keydown",(event)=>{
+document.addEventListener("keydown",event=>{
  if(event.key==="Escape") panel.classList.remove("open");
 });
 
-/* روز و شب */
+/* حالت شب و روز */
 const themeButton=document.getElementById("themeButton");
-function updateThemeButton(){
- themeButton.textContent=document.body.classList.contains("day")
-  ?"🌙 حالت شب":"☀️ حالت روز";
-}
+
 if(localStorage.getItem("rmTheme")==="day"){
  document.body.classList.add("day");
 }
-updateThemeButton();
+function updateThemeLabel(){
+ themeButton.textContent=document.body.classList.contains("day")
+  ?"🌙 حالت شب":"☀️ حالت روز";
+}
+updateThemeLabel();
 
 themeButton.addEventListener("click",()=>{
  document.body.classList.toggle("day");
  localStorage.setItem("rmTheme",
   document.body.classList.contains("day")?"day":"night");
- updateThemeButton();
+ updateThemeLabel();
 });
 
-/* پخش موسیقی */
+/* موسیقی و وضعیت واقعی پخش */
 const audio=document.getElementById("welcomeAudio");
 const soundButton=document.getElementById("soundButton");
-let soundOn=localStorage.getItem("rmSound")!=="off";
-let userHasInteracted=false;
 
-function updateSoundButton(){
- soundButton.textContent=soundOn?"🔇 خاموش کردن":"🔊 روشن کردن";
+let soundEnabled=localStorage.getItem("rmSound")!=="off";
+let firstTouchDone=false;
+
+function updateSoundLabel(){
+ if(!soundEnabled){
+  soundButton.textContent="🔊 روشن کردن";
+ }else if(!audio.paused){
+  soundButton.textContent="🔇 خاموش کردن";
+ }else{
+  soundButton.textContent="▶ تلاش برای پخش";
+ }
 }
 
-async function playMusic(){
- if(!soundOn || !userHasInteracted) return;
+audio.addEventListener("play",updateSoundLabel);
+audio.addEventListener("playing",updateSoundLabel);
+audio.addEventListener("pause",updateSoundLabel);
+audio.addEventListener("ended",updateSoundLabel);
+
+async function startMusic(){
+ if(!soundEnabled) return;
  try{
   await audio.play();
  }catch(error){
-  // مرورگر ممکن است پخش صدا را محدود کند.
+  updateSoundLabel();
  }
 }
-function stopMusic(){
- audio.pause();
-}
-updateSoundButton();
 
-/* اولین لمس یا کلیک در هر قسمت صفحه */
+audio.loop=true;
+updateSoundLabel();
+
+/* تلاش برای پخش از ابتدای ورود */
+if(soundEnabled){
+ startMusic();
+}
+
+/* اگر مرورگر پخش خودکار را بست، اولین لمس صفحه موسیقی را آغاز می‌کند */
 document.addEventListener("pointerdown",()=>{
- userHasInteracted=true;
- if(soundOn && audio.paused) playMusic();
-},{passive:true});
+ if(!firstTouchDone){
+  firstTouchDone=true;
+  if(soundEnabled && audio.paused){
+   startMusic();
+  }
+},{once:true,passive:true});
 
+/* دکمه روشن و خاموش */
 soundButton.addEventListener("click",async()=>{
- userHasInteracted=true;
- soundOn=!soundOn;
- localStorage.setItem("rmSound",soundOn?"on":"off");
- updateSoundButton();
- if(soundOn){
-  await playMusic();
+ soundEnabled=!soundEnabled;
+ localStorage.setItem("rmSound",soundEnabled?"on":"off");
+
+ if(soundEnabled){
+  await startMusic();
  }else{
-  stopMusic();
+  audio.pause();
  }
+ updateSoundLabel();
 });
 </script>
 </body>
