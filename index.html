@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b19">
+<meta name="description" content="وب سایت رسمی RM CHAT، دستیار هوشمند فارسی">
+<title>RM CHAT | وب سایت رسمی</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+font-family:Tahoma,Arial,sans-serif;
+background:#070b19;
+color:#fff;
+overflow-x:hidden;
+line-height:1.9;
+}
+:root{--blue:#36cfff;--purple:#9a68ff}
+
+/* Animated background */
+#ai-bg{
+position:fixed;inset:0;
+overflow:hidden;pointer-events:none;
+z-index:0;
+background:
+radial-gradient(ellipse at 15% 20%,#123b7540,transparent 45%),
+radial-gradient(ellipse at 85% 75%,#6528a530,transparent 45%);
+}
+.symbol{
+position:absolute;
+bottom:-100px;
+color:#56cfff;
+font-family:monospace;
+font-weight:bold;
+opacity:0;
+text-shadow:0 0 15px #268cff;
+animation:rise linear infinite;
+white-space:nowrap;
+}
+@keyframes rise{
+0%{transform:translateY(0) rotate(0deg);opacity:0}
+12%{opacity:.23}
+85%{opacity:.16}
+100%{transform:translateY(-115vh) rotate(35deg);opacity:0}
+}
+#particles{
+position:fixed;inset:0;
+pointer-events:none;z-index:0;
+}
+header,main,footer{position:relative;z-index:1}
+
+header{
+position:sticky;top:0;z-index:10;
+display:flex;align-items:center;
+justify-content:space-between;
+padding:14px 7%;
+background:#080d1ce8;
+backdrop-filter:blur(16px);
+border-bottom:1px solid #ffffff15;
+}
+.logo{
+font-size:25px;font-weight:900;
+letter-spacing:1px;color:var(--blue);
+text-shadow:0 0 18px #25aaff70;
+}
+.logo span{color:var(--purple)}
+nav{display:flex;gap:20px}
+nav a{
+color:#c8d3e8;text-decoration:none;
+font-size:13px;transition:.3s;
+}
+nav a:hover{color:var(--blue)}
+
+.hero{
+min-height:570px;
+display:flex;flex-direction:column;
+align-items:center;justify-content:center;
+text-align:center;padding:80px 20px;
+}
+.tag{
+border:1px solid #43caff70;
+background:#1b8cff15;
+padding:5px 17px;border-radius:30px;
+font-size:12px;color:#75dfff;
+}
+.hero h1{
+font-size:clamp(34px,7vw,65px);
+margin:25px 0 15px;
+line-height:1.5;
+}
+.gradient{
+background:linear-gradient(90deg,#35d9ff,#9a75ff,#35d9ff);
+background-size:200%;
+-webkit-background-clip:text;
+background-clip:text;color:transparent;
+animation:shine 5s linear infinite;
+}
+@keyframes shine{to{background-position:200% center}}
+.hero p{
+max-width:570px;color:#aab8d2;
+font-size:15px;
+}
+.buttons{margin-top:27px}
+.btn{
+display:inline-block;
+padding:12px 25px;margin:5px;
+border-radius:12px;
+text-decoration:none;color:white;
+font-weight:bold;font-size:13px;
+background:linear-gradient(110deg,#168fff,#8552ff);
+box-shadow:0 0 25px #287cff45;
+transition:.3s;
+}
+.btn:hover{transform:translateY(-4px);box-shadow:0 0 35px #398dff80}
+.btn.secondary{
+background:#ffffff0b;
+border:1px solid #ffffff30;
+box-shadow:none;
+}
+
+section{padding:75px 7%;text-align:center}
+.section-title{font-size:29px;margin-bottom:8px}
+.section-sub{font-size:13px;color:#91a2c2;margin-bottom:35px}
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+gap:18px;text-align:right;
+}
+.card{
+background:linear-gradient(145deg,#17233bcf,#101629df);
+border:1px solid #ffffff17;
+border-radius:19px;
+padding:24px;
+transition:.3s;
+backdrop-filter:blur(10px);
+}
+.card:hover{
+transform:translateY(-6px);
+border-color:#45caff90;
+box-shadow:0 10px 35px #148bff17;
+}
+.icon{font-size:34px;margin-bottom:10px}
+.card h3{color:#6edaff;font-size:17px;margin-bottom:9px}
+.card p{color:#aab8d0;font-size:13px}
+
+.preview{
+max-width:340px;margin:30px auto;
+border:1px solid #4d9cff75;
+border-radius:25px;padding:20px;
+background:linear-gradient(145deg,#192c4b,#11152b);
+box-shadow:0 0 50px #287cff25;
+}
+.screen{
+background:#080e1d;
+border-radius:17px;
+padding:18px 10px;
+min-height:200px;
+}
+.bubble{
+background:#172d50;
+border-radius:13px;
+padding:10px;
+margin:12px 5px;
+text-align:right;font-size:12px;
+}
+.bubble.ai{
+background:#342354;
+text-align:left;
+}
+.download-box{
+max-width:460px;margin:auto;
+text-align:center;
+}
+.news{max-width:650px;margin:auto;text-align:right}
+.news .card{margin-bottom:14px}
+footer{
+border-top:1px solid #ffffff18;
+padding:35px 15px;
+text-align:center;
+color:#8796b2;
+font-size:12px;
+}
+footer strong{color:var(--blue)}
+footer p{margin:5px}
+
+@media(max-width:600px){
+header{padding:13px 4%;flex-wrap:wrap;gap:8px}
+.logo{font-size:22px}
+nav{gap:11px}
+nav a{font-size:11px}
+section{padding:60px 5%}
+.hero{min-height:510px;padding:60px 18px}
+.hero p{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{
+animation-duration:.01ms!important;
+scroll-behavior:auto!important;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div id="ai-bg" aria-hidden="true"></div>
+<canvas id="particles" aria-hidden="true"></canvas>
+
+<header>
+<div class="logo">RM <span>CHAT</span></div>
+<nav>
+<a href="#home">خانه</a>
+<a href="#features">امکانات</a>
+<a href="#about">درباره ما</a>
+<a href="#download">دانلود</a>
+</nav>
+</header>
+
+<main>
+
+<div class="hero" id="home">
+<div class="tag">✦ نسل جدید دستیار هوشمند فارسی ✦</div>
+<h1>به دنیای <span class="gradient">RM CHAT</span><br>خوش آمدی</h1>
+<p>
+با هوش مصنوعی گفتگو کن، سؤال بپرس،
+ایده‌های جدید پیدا کن و تجربه متفاوتی از دنیای فناوری داشته باش.
+</p>
+<div class="buttons">
+<a href="#download" class="btn">دریافت برنامه</a>
+<a href="#features" class="btn secondary">کشف امکانات</a>
+</div>
+</div>
+
+<section id="features">
+<h2 class="section-title">امکانات RM CHAT</h2>
+<p class="section-sub">هوشمند، ساده و همیشه آماده گفتگو</p>
+
+<div class="cards">
+<div class="card">
+<div class="icon">🤖</div>
+<h3>گفتگوی هوشمند</h3>
+<p>پرسش و پاسخ و گفتگو با دستیار هوش مصنوعی.</p>
+</div>
+
+<div class="card">
+<div class="icon">⚡</div>
+<h3>سرعت و سادگی</h3>
+<p>تجربه گفتگوی آسان با محیط کاربری ساده.</p>
+</div>
+
+<div class="card">
+<div class="icon">🌐</div>
+<h3>زبان فارسی</h3>
+<p>تجربه گفتگو به زبان فارسی.</p>
+</div>
+
+<div class="card">
+<div class="icon">✨</div>
+<h3>طراحی مدرن</h3>
+<p>محیط تاریک، نئونی و جذاب با جلوه‌های دیجیتالی.</p>
+</div>
+</div>
+</section>
+
+<section id="about">
+<h2 class="section-title">تجربه RM CHAT</h2>
+<p class="section-sub">یک دستیار هوشمند برای دنیای دیجیتال</p>
+
+<div class="preview">
+<div class="logo">RM <span>CHAT</span></div>
+<div class="screen">
+<div class="bubble">سلام! RM CHAT چه کارهایی انجام می‌ده؟</div>
+<div class="bubble ai">سلام! من دستیار هوشمند RM CHAT هستم. چطور می‌تونم کمکت کنم؟</div>
+</div>
+</div>
+</section>
+
+<section id="download">
+<h2 class="section-title">دانلود برنامه</h2>
+<p class="section-sub">به‌زودی لینک دریافت نسخه رسمی قرار می‌گیرد.</p>
+
+<div class="card download-box">
+<div class="icon">📱</div>
+<h3>RM CHAT برای اندروید</h3>
+<p>منتظر انتشار رسمی برنامه در مایکت باشید.</p>
+<div class="buttons">
+<span class="btn secondary">به‌زودی در مایکت</span>
+</div>
+</div>
+</section>
+
+<section id="news">
+<h2 class="section-title">اخبار و بروزرسانی‌ها</h2>
+<p class="section-sub">آخرین خبرهای RM CHAT</p>
+
+<div class="news">
+<div class="card">
+<h3>🌟 راه‌اندازی وب‌سایت رسمی</h3>
+<p>وب‌سایت رسمی RM CHAT برای معرفی برنامه راه‌اندازی شد.</p>
+</div>
+<div class="card">
+<h3>🚀 بروزرسانی‌های آینده</h3>
+<p>اطلاعات نسخه‌های جدید در این بخش منتشر می‌شود.</p>
+</div>
+</div>
+</section>
+
+<section id="support">
+<h2 class="section-title">پشتیبانی</h2>
+<p class="section-sub">
+راه‌های ارتباط با تیم RM CHAT به‌زودی در این قسمت قرار می‌گیرند.
+</p>
+</section>
+
+</main>
+
+<footer>
+<strong>RM CHAT</strong>
+<p>وب‌سایت رسمی دستیار هوشمند RM CHAT</p>
+<p>© 2026 RM CHAT - تمامی حقوق محفوظ است.</p>
+</footer>
+
+<script>
+/* Floating AI letters */
+const bg=document.getElementById("ai-bg");
+const symbols=[
+"AI","RM","CHAT","0101","NEURAL",
+"DATA","101","SYSTEM","010","BOT",
+"INTELLIGENCE","ML","0101","∞"
+];
+
+for(let i=0;i<32;i++){
+const s=document.createElement("span");
+s.className="symbol";
+s.textContent=symbols[i%symbols.length];
+s.style.left=Math.random()*100+"%";
+s.style.fontSize=(13+Math.random()*18)+"px";
+s.style.animationDuration=(13+Math.random()*18)+"s";
+s.style.animationDelay=(-Math.random()*25)+"s";
+bg.appendChild(s);
+}
+
+/* Glowing digital particles */
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+let w,h,points=[];
+
+function resize(){
+w=canvas.width=window.innerWidth;
+h=canvas.height=window.innerHeight;
+points=Array.from({length:45},()=>({
+x:Math.random()*w,
+y:Math.random()*h,
+r:Math.random()*1.8+.5,
+speed:Math.random()*.35+.12
+}));
+}
+window.addEventListener("resize",resize);
+resize();
+
+function animate(){
+ctx.clearRect(0,0,w,h);
+points.forEach(p=>{
+p.y-=p.speed;
+if(p.y<0){p.y=h;p.x=Math.random()*w}
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fillStyle="rgba(80,185,255,.55)";
+ctx.shadowBlur=12;
+ctx.shadowColor="#269cff";
+ctx.fill();
+});
+requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
