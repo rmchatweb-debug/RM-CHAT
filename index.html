@@ -3,755 +3,656 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080914">
-<meta name="description" content="RM CHAT؛ دستیار هوشمند فارسی برای پاسخ‌گویی، یادگیری، برنامه‌نویسی و خلاقیت.">
-<title>RM CHAT | دستیار هوشمند</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070914">
+<meta name="description" content="وب‌سایت رسمی RM CHAT، دستیار هوشمند فارسی">
+<title>RM CHAT | وب‌سایت رسمی</title>
 
 <style>
-:root{
-  --bg:#080914;
-  --panel:rgba(17,20,39,.78);
-  --text:#f4f5ff;
-  --muted:#a5abc4;
-  --cyan:#00e5ff;
-  --purple:#a855f7;
-  --pink:#ff4da6;
-  --green:#00f5a0;
-  --border:rgba(255,255,255,.10);
-}
-
 *{box-sizing:border-box;margin:0;padding:0}
-
+:root{
+ --bg:#070914;
+ --panel:rgba(17,21,42,.78);
+ --line:rgba(255,255,255,.1);
+ --white:#f7f8ff;
+ --muted:#a5aecb;
+ --cyan:#00e5ff;
+ --purple:#a855f7;
+ --pink:#ff4da6;
+ --green:#00f5a0;
+}
 html{scroll-behavior:smooth}
-
 body{
-  font-family:Tahoma,Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  line-height:1.9;
-  overflow-x:hidden;
+ background:var(--bg);
+ color:var(--white);
+ font-family:Tahoma,Arial,sans-serif;
+ line-height:1.9;
+ overflow-x:hidden;
 }
-
 #matrix{
-  position:fixed;
-  inset:0;
-  width:100%;
-  height:100%;
-  z-index:-2;
-  opacity:.48;
-  pointer-events:none;
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ z-index:-3;
+ pointer-events:none;
 }
-
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:-1;
-  pointer-events:none;
-  background:
-    radial-gradient(ellipse at 15% 15%,rgba(0,229,255,.09),transparent 40%),
-    radial-gradient(ellipse at 85% 30%,rgba(168,85,247,.10),transparent 40%),
-    linear-gradient(180deg,rgba(8,9,20,.60),rgba(8,9,20,.90));
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-2;
+ pointer-events:none;
+ background:
+ radial-gradient(ellipse at 10% 10%,rgba(0,229,255,.13),transparent 40%),
+ radial-gradient(ellipse at 90% 25%,rgba(168,85,247,.13),transparent 40%),
+ radial-gradient(ellipse at 50% 90%,rgba(255,77,166,.08),transparent 45%),
+ rgba(7,9,20,.78);
 }
+a{text-decoration:none;color:inherit}
+.container{width:min(1120px,92%);margin:auto}
 
-a{color:inherit;text-decoration:none}
-
-.container{
-  width:min(1120px,92%);
-  margin:auto;
-}
-
+/* HEADER */
 header{
-  position:sticky;
-  top:0;
-  z-index:20;
-  background:rgba(8,9,20,.82);
-  backdrop-filter:blur(18px);
-  border-bottom:1px solid var(--border);
+ position:sticky;
+ top:0;
+ z-index:50;
+ background:rgba(7,9,20,.86);
+ border-bottom:1px solid var(--line);
+ backdrop-filter:blur(18px);
 }
-
-.header-inner{
-  min-height:76px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
+.header{
+ min-height:76px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
 }
-
 .logo{
-  font-size:25px;
-  font-weight:900;
-  letter-spacing:1px;
-  background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));
-  -webkit-background-clip:text;
-  color:transparent;
+ font-size:26px;
+ font-weight:1000;
+ letter-spacing:1px;
+ background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));
+ -webkit-background-clip:text;
+ color:transparent;
 }
-
 .clock{
-  direction:ltr;
-  color:var(--green);
-  font-size:14px;
-  font-weight:bold;
-  text-shadow:0 0 12px rgba(0,245,160,.5);
+ direction:ltr;
+ color:var(--green);
+ font-size:14px;
+ font-weight:bold;
+ text-shadow:0 0 15px rgba(0,245,160,.5);
 }
-
-nav{
-  display:flex;
-  align-items:center;
-  gap:20px;
-}
-
+nav{display:flex;gap:19px}
 nav a{
-  color:var(--muted);
-  font-size:13px;
-  transition:.2s;
+ font-size:12px;
+ color:var(--muted);
+ transition:.25s;
 }
-
 nav a:hover{color:var(--cyan)}
-
-.header-actions{
-  display:flex;
-  align-items:center;
-  gap:10px;
+.ai{
+ border:1px solid rgba(0,229,255,.4);
+ background:rgba(0,229,255,.08);
+ color:var(--cyan);
+ border-radius:12px;
+ padding:7px 12px;
+ font-family:inherit;
+ font-size:11px;
+ text-align:center;
 }
+.ai span{display:block;color:#c6a5ff;font-size:10px}
 
-.ai-button{
-  border:1px solid rgba(0,229,255,.4);
-  background:rgba(0,229,255,.08);
-  color:var(--cyan);
-  padding:9px 14px;
-  border-radius:12px;
-  font-family:inherit;
-  font-size:12px;
-  cursor:default;
-  text-align:center;
-}
-
-.ai-button small{
-  display:block;
-  color:#b6a4ff;
-  font-size:10px;
-}
-
+/* HERO */
 .hero{
-  min-height:590px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:85px 0;
+ min-height:650px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:80px 0;
 }
-
 .hero-content{max-width:780px}
-
-.eyebrow{
-  display:inline-block;
-  padding:7px 17px;
-  border:1px solid rgba(0,229,255,.3);
-  background:rgba(0,229,255,.07);
-  border-radius:30px;
-  color:var(--cyan);
-  font-size:12px;
-  margin-bottom:22px;
+.pill{
+ display:inline-block;
+ padding:7px 17px;
+ border:1px solid rgba(0,229,255,.3);
+ background:rgba(0,229,255,.08);
+ color:var(--cyan);
+ border-radius:40px;
+ font-size:12px;
+ margin-bottom:22px;
 }
-
 .hero h1{
-  font-size:clamp(42px,8vw,82px);
-  font-weight:1000;
-  line-height:1.3;
-  background:linear-gradient(90deg,#00e5ff,#a855f7,#ff4da6,#00f5a0);
-  background-size:250% auto;
-  -webkit-background-clip:text;
-  color:transparent;
-  animation:gradient 8s linear infinite;
+ font-size:clamp(48px,10vw,94px);
+ line-height:1.3;
+ font-weight:1000;
+ background:linear-gradient(90deg,#00e5ff,#a855f7,#ff4da6,#00f5a0,#00e5ff);
+ background-size:300% auto;
+ -webkit-background-clip:text;
+ color:transparent;
+ animation:shine 9s linear infinite;
 }
-
-@keyframes gradient{
-  to{background-position:250% center}
-}
-
+@keyframes shine{to{background-position:300% center}}
+.hero h2{font-size:clamp(18px,4vw,27px);margin-top:5px}
 .hero p{
-  color:var(--muted);
-  font-size:16px;
-  margin:22px auto 30px;
-  max-width:620px;
+ color:var(--muted);
+ font-size:15px;
+ max-width:650px;
+ margin:22px auto 28px;
+}
+.btn{
+ display:inline-block;
+ padding:12px 24px;
+ margin:5px;
+ border-radius:13px;
+ font-size:13px;
+ font-weight:bold;
+ transition:.25s;
+}
+.btn:hover{transform:translateY(-4px)}
+.btn-main{
+ background:linear-gradient(100deg,var(--cyan),#8dffe8);
+ color:#06101a;
+ box-shadow:0 0 25px rgba(0,229,255,.2);
+}
+.btn-outline{
+ border:1px solid var(--line);
+ background:rgba(255,255,255,.05);
+ color:white;
 }
 
-.button{
-  display:inline-block;
-  padding:12px 25px;
-  border-radius:13px;
-  font-size:14px;
-  font-weight:bold;
-  margin:5px;
-  transition:.25s;
+/* SECTIONS */
+section{scroll-margin-top:90px}
+.section{padding:80px 0}
+.heading{text-align:center;margin-bottom:38px}
+.heading h2{font-size:clamp(25px,5vw,36px)}
+.heading p{color:var(--muted);font-size:13px;margin-top:5px}
+.gradient{
+ background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));
+ -webkit-background-clip:text;
+ color:transparent;
 }
-
-.button:hover{transform:translateY(-3px)}
-
-.primary{
-  color:#07101b;
-  background:linear-gradient(100deg,var(--cyan),#76ffe0);
-  box-shadow:0 0 25px rgba(0,229,255,.2);
+.card{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:22px;
+ padding:26px;
+ backdrop-filter:blur(13px);
+ box-shadow:0 15px 50px rgba(0,0,0,.2);
+ transition:border-color .25s,transform .25s;
 }
-
-.secondary{
-  color:white;
-  border:1px solid var(--border);
-  background:rgba(255,255,255,.05);
+.card:hover{border-color:rgba(0,229,255,.35)}
+.about{max-width:900px;margin:auto}
+.about-top{display:flex;align-items:center;gap:15px;margin-bottom:18px}
+.robot{
+ width:55px;height:55px;
+ display:grid;place-items:center;
+ font-size:27px;
+ border-radius:17px;
+ background:linear-gradient(135deg,rgba(0,229,255,.18),rgba(168,85,247,.2));
 }
+.about h3{font-size:20px}
+.about p{font-size:14px;color:#c5cbe0;margin:13px 0}
 
-.section{
-  padding:75px 0;
+/* FEATURES */
+.features{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:17px;
 }
+.feature{min-height:180px}
+.feature-icon{font-size:32px;margin-bottom:9px}
+.feature h3{font-size:16px;margin-bottom:7px}
+.feature p{font-size:12px;color:var(--muted)}
 
-.section-title{
-  text-align:center;
-  margin-bottom:38px;
+/* NEWS */
+.news{
+ max-width:850px;
+ margin:auto;
+ display:flex;
+ align-items:flex-start;
+ gap:18px;
 }
-
-.section-title h2{
-  font-size:clamp(25px,5vw,36px);
-  margin-bottom:9px;
+.news-icon{
+ flex:0 0 50px;
+ height:50px;
+ display:grid;
+ place-items:center;
+ border-radius:15px;
+ font-size:23px;
+ color:var(--cyan);
+ background:rgba(0,229,255,.1);
 }
+.news h3{font-size:17px}
+.news p{color:var(--muted);font-size:13px;margin-top:8px}
+.news-status{color:var(--green);font-size:11px;display:inline-block;margin-top:10px}
 
-.section-title p{
-  color:var(--muted);
-  font-size:13px;
+/* CONTACT */
+.contacts{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:20px;
 }
-
-.gradient-text{
-  background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));
-  -webkit-background-clip:text;
-  color:transparent;
+.contact{
+ display:flex;
+ align-items:center;
+ gap:17px;
 }
-
-.panel{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:22px;
-  padding:28px;
-  backdrop-filter:blur(12px);
-  box-shadow:0 15px 50px rgba(0,0,0,.18);
+.contact-icon{
+ width:62px;height:62px;
+ flex:0 0 62px;
+ display:grid;place-items:center;
+ border-radius:18px;
+ font-size:28px;
+ background:linear-gradient(135deg,rgba(0,229,255,.17),rgba(168,85,247,.2));
 }
+.contact h3{font-size:18px}
+.contact p{font-size:12px;color:var(--muted);margin:3px 0 8px}
+.contact strong{font-size:12px;color:var(--cyan);font-weight:normal}
 
-.about{
-  max-width:900px;
-  margin:auto;
-}
-
-.about-heading{
-  display:flex;
-  align-items:center;
-  gap:13px;
-  margin-bottom:20px;
-}
-
-.about-icon{
-  width:52px;
-  height:52px;
-  display:grid;
-  place-items:center;
-  border-radius:16px;
-  font-size:24px;
-  background:linear-gradient(135deg,rgba(0,229,255,.2),rgba(168,85,247,.2));
-  border:1px solid var(--border);
-}
-
-.about h3{font-size:21px}
-
-.about p{
-  color:#c3c8dc;
-  font-size:14px;
-  margin:12px 0;
-}
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:17px;
-}
-
-.feature{
-  padding:23px;
-  min-height:185px;
-  transition:.25s;
-}
-
-.feature:hover{
-  transform:translateY(-5px);
-  border-color:rgba(0,229,255,.4);
-}
-
-.feature-icon{
-  font-size:29px;
-  margin-bottom:12px;
-}
-
-.feature h3{
-  font-size:16px;
-  margin-bottom:8px;
-}
-
-.feature p{
-  color:var(--muted);
-  font-size:12px;
-}
-
-.news-card{
-  max-width:850px;
-  margin:auto;
-  display:flex;
-  align-items:flex-start;
-  gap:17px;
-}
-
-.news-symbol{
-  flex-shrink:0;
-  width:48px;
-  height:48px;
-  display:grid;
-  place-items:center;
-  border-radius:15px;
-  color:var(--cyan);
-  background:rgba(0,229,255,.1);
-  font-size:22px;
-}
-
-.news-card h3{font-size:17px}
-
-.news-card p{
-  color:var(--muted);
-  font-size:13px;
-  margin-top:7px;
-}
-
-.news-tag{
-  display:inline-block;
-  color:var(--green);
-  font-size:11px;
-  margin-top:10px;
-}
-
-.channels{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:20px;
-}
-
-.channel{
-  display:flex;
-  align-items:center;
-  gap:18px;
-  padding:25px;
-  transition:.25s;
-}
-
-.channel:hover{
-  transform:translateY(-4px);
-  border-color:rgba(168,85,247,.5);
-}
-
-.channel-icon{
-  width:62px;
-  height:62px;
-  flex-shrink:0;
-  display:grid;
-  place-items:center;
-  border-radius:18px;
-  font-size:27px;
-  background:linear-gradient(135deg,rgba(0,229,255,.17),rgba(168,85,247,.2));
-}
-
-.channel h3{font-size:18px}
-
-.channel p{
-  font-size:12px;
-  color:var(--muted);
-  margin:3px 0 9px;
-}
-
-.channel-link{
-  color:var(--cyan);
-  font-size:12px;
-}
-
-.download{
-  text-align:center;
-  max-width:800px;
-  margin:auto;
-  padding:42px 25px;
-}
-
-.download-icon{
-  font-size:45px;
-  margin-bottom:10px;
-}
-
+/* DOWNLOAD */
+.download{text-align:center;max-width:820px;margin:auto;padding:45px 25px}
+.download-icon{font-size:48px;margin-bottom:10px}
 .download h2{font-size:27px}
-
-.download p{
-  color:var(--muted);
-  font-size:13px;
-  margin:10px 0 22px;
+.download p{font-size:13px;color:var(--muted);margin:12px auto 22px}
+.soon{
+ display:inline-block;
+ padding:10px 24px;
+ border-radius:40px;
+ border:1px solid rgba(0,245,160,.35);
+ background:rgba(0,245,160,.08);
+ color:var(--green);
+ font-size:13px;
 }
-
-.coming{
-  display:inline-block;
-  border:1px solid rgba(0,245,160,.3);
-  color:var(--green);
-  background:rgba(0,245,160,.08);
-  padding:10px 23px;
-  border-radius:30px;
-  font-size:13px;
-}
-
 footer{
-  border-top:1px solid var(--border);
-  padding:25px 0;
-  text-align:center;
-  color:var(--muted);
-  font-size:12px;
+ border-top:1px solid var(--line);
+ padding:28px 0;
+ text-align:center;
+ color:var(--muted);
+ font-size:12px;
 }
+footer b{color:var(--cyan)}
 
-footer strong{
-  color:var(--cyan);
+@media(max-width:850px){
+ nav{display:none}
+ .features{grid-template-columns:repeat(2,1fr)}
 }
-
-@media(max-width:800px){
-  nav{display:none}
-  .grid{grid-template-columns:repeat(2,1fr)}
-}
-
 @media(max-width:560px){
-  .header-inner{min-height:68px}
-  .logo{font-size:21px}
-  .clock{font-size:12px}
-  .ai-button{padding:7px 9px;font-size:10px}
-  .hero{min-height:510px;padding:65px 0}
-  .hero p{font-size:14px}
-  .grid{grid-template-columns:1fr}
-  .channels{grid-template-columns:1fr}
-  .panel{padding:21px}
-  .section{padding:58px 0}
+ .header{min-height:68px}
+ .logo{font-size:21px}
+ .clock{font-size:12px}
+ .ai{font-size:10px;padding:6px 8px}
+ .hero{min-height:540px}
+ .hero p{font-size:13px}
+ .features,.contacts{grid-template-columns:1fr}
+ .section{padding:60px 0}
+ .card{padding:21px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{
+  scroll-behavior:auto!important;
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+ }
 }
 </style>
 </head>
 
 <body>
 
-<canvas id="matrix"></canvas>
+<canvas id="matrix" aria-hidden="true"></canvas>
 
 <header>
-  <div class="container header-inner">
-    <div class="clock" id="clock">۰۰:۰۰:۰۰</div>
+ <div class="container header">
+  <div class="clock" id="clock">۰۰:۰۰:۰۰</div>
+  <a href="#home" class="logo">RM CHAT</a>
 
-    <a class="logo" href="#home">RM CHAT</a>
+  <nav>
+   <a href="#about">درباره ما</a>
+   <a href="#features">امکانات</a>
+   <a href="#news">اخبار</a>
+   <a href="#contact">ارتباط</a>
+  </nav>
 
-    <nav>
-      <a href="#about">درباره ما</a>
-      <a href="#features">امکانات</a>
-      <a href="#news">اخبار</a>
-      <a href="#contact">ارتباط</a>
-    </nav>
-
-    <div class="header-actions">
-      <button class="ai-button" disabled>
-        اتصال به هوش مصنوعی
-        <small>به‌زودی</small>
-      </button>
-    </div>
+  <div class="ai">
+   اتصال به هوش مصنوعی
+   <span>به‌زودی</span>
   </div>
+ </div>
 </header>
 
 <main>
 
+<!-- صفحه اصلی -->
 <section class="hero container" id="home">
-  <div class="hero-content">
-    <span class="eyebrow">نسل جدید دستیار هوشمند فارسی</span>
-
-    <h1>RM CHAT</h1>
-
-    <p>
-      یک همراه هوشمند برای پاسخ به پرسش‌ها، یادگیری،
-      برنامه‌نویسی، خلاقیت و حل مسائل روزمره.
-      تجربه‌ای متفاوت از گفتگو با هوش مصنوعی.
-    </p>
-
-    <a class="button primary" href="#about">آشنایی با RM CHAT</a>
-    <a class="button secondary" href="#contact">ارتباط با ما</a>
-  </div>
+ <div class="hero-content">
+  <span class="pill">دستیار هوشمند فارسی</span>
+  <h1>RM CHAT</h1>
+  <h2>فراتر از یک گفتگوی ساده</h2>
+  <p>
+   دنیایی از گفتگو، یادگیری و خلاقیت.
+   با RM CHAT سؤال بپرس، ایده‌پردازی کن،
+   مطالب جدید یاد بگیر و راه‌حل پیدا کن.
+  </p>
+  <a class="btn btn-main" href="#about">شروع آشنایی</a>
+  <a class="btn btn-outline" href="#contact">کانال‌های ما</a>
+ </div>
 </section>
 
+<!-- درباره -->
 <section class="section" id="about">
-  <div class="container">
-    <div class="section-title">
-      <h2>درباره <span class="gradient-text">RM CHAT</span></h2>
-      <p>با دستیار هوشمند خود بیشتر آشنا شوید</p>
-    </div>
-
-    <div class="panel about">
-      <div class="about-heading">
-        <div class="about-icon">🤖</div>
-        <h3>من RM هستم؛ دستیار هوشمند شما</h3>
-      </div>
-
-      <p>
-        RM CHAT یک دستیار هوش مصنوعی است که برای کمک به شما
-        در زمینه‌های مختلف طراحی شده است. هدف ما ارائه تجربه‌ای
-        ساده، سریع و کاربردی برای گفتگو و یادگیری است.
-      </p>
-
-      <p>
-        من می‌توانم به پرسش‌های علمی، تاریخی، جغرافیایی و عمومی
-        پاسخ بدهم و در نوشتن مقاله، ایمیل، داستان و متن‌های خلاقانه
-        به شما کمک کنم.
-      </p>
-
-      <p>
-        در زمینه برنامه‌نویسی و فناوری نیز می‌توانم در نوشتن کد،
-        بررسی خطاها و یادگیری زبان‌های برنامه‌نویسی همراه شما باشم.
-        همچنین در ترجمه، یادگیری زبان، تحلیل و خلاصه‌سازی متون
-        کمک می‌کنم.
-      </p>
-
-      <p>
-        RM CHAT تلاش می‌کند یک تجربه تعاملی و قابل‌اعتماد از
-        دستیار هوشمند را در اختیار شما قرار دهد.
-      </p>
-
-      <p>
-        آماده‌ای شروع کنیم؟ به دنیای RM CHAT خوش آمدی!
-      </p>
-    </div>
+ <div class="container">
+  <div class="heading">
+   <h2>درباره <span class="gradient">RM CHAT</span></h2>
+   <p>با دستیار هوشمند خود آشنا شوید</p>
   </div>
+
+  <div class="card about">
+   <div class="about-top">
+    <div class="robot">🤖</div>
+    <h3>سلام! من RM هستم.</h3>
+   </div>
+   <p>
+    من یک دستیار هوش مصنوعی هستم که برای کمک به شما
+    در زمینه‌های مختلف طراحی شده‌ام.
+   </p>
+   <p>
+    می‌توانم به پرسش‌های علمی، تاریخی، جغرافیایی و عمومی
+    پاسخ بدهم و در نوشتن مقاله، ایمیل، داستان و متن‌های
+    خلاقانه همراه شما باشم.
+   </p>
+   <p>
+    در زمینه برنامه‌نویسی و فناوری می‌توانم در نوشتن کد،
+    بررسی خطاها و یادگیری مفاهیم مختلف کمک کنم.
+   </p>
+   <p>
+    همچنین می‌توانم در ترجمه، یادگیری زبان،
+    تحلیل اطلاعات و خلاصه‌سازی متن‌ها همراه شما باشم.
+   </p>
+   <p>
+    هدف RM CHAT ارائه تجربه‌ای تعاملی، سریع و کاربردی
+    برای یادگیری، خلاقیت و پاسخ‌گویی است.
+   </p>
+   <p><b class="gradient">به دنیای RM CHAT خوش آمدید!</b></p>
+  </div>
+ </div>
 </section>
 
+<!-- امکانات -->
 <section class="section" id="features">
-  <div class="container">
-    <div class="section-title">
-      <h2>امکانات <span class="gradient-text">RM CHAT</span></h2>
-      <p>ابزارهایی برای فکر کردن، یادگیری و ساختن</p>
-    </div>
-
-    <div class="grid">
-      <article class="panel feature">
-        <div class="feature-icon">💬</div>
-        <h3>گفتگوی هوشمند</h3>
-        <p>پرسش‌هایت را مطرح کن و پاسخ‌های کاربردی دریافت کن.</p>
-      </article>
-
-      <article class="panel feature">
-        <div class="feature-icon">💻</div>
-        <h3>برنامه‌نویسی</h3>
-        <p>برای یادگیری کدنویسی و بررسی خطاها کمک بگیر.</p>
-      </article>
-
-      <article class="panel feature">
-        <div class="feature-icon">🌍</div>
-        <h3>ترجمه زبان</h3>
-        <p>در ترجمه و یادگیری زبان‌های مختلف همراهت هستم.</p>
-      </article>
-
-      <article class="panel feature">
-        <div class="feature-icon">✍️</div>
-        <h3>نوشتن و خلاقیت</h3>
-        <p>برای نوشتن متن، داستان و ایده‌پردازی کمک بگیر.</p>
-      </article>
-
-      <article class="panel feature">
-        <div class="feature-icon">📚</div>
-        <h3>یادگیری</h3>
-        <p>موضوعات مختلف را ساده‌تر یاد بگیر و بررسی کن.</p>
-      </article>
-
-      <article class="panel feature">
-        <div class="feature-icon">🧠</div>
-        <h3>تحلیل و خلاصه‌سازی</h3>
-        <p>متن‌ها و اطلاعات را تحلیل و خلاصه کن.</p>
-      </article>
-    </div>
+ <div class="container">
+  <div class="heading">
+   <h2>امکانات <span class="gradient">RM CHAT</span></h2>
+   <p>ابزارهایی برای فکر کردن و پیشرفت</p>
   </div>
+
+  <div class="features">
+   <article class="card feature">
+    <div class="feature-icon">💬</div>
+    <h3>پاسخ به سؤالات</h3>
+    <p>پرسش‌هایت را مطرح کن و پاسخ‌های کاربردی دریافت کن.</p>
+   </article>
+
+   <article class="card feature">
+    <div class="feature-icon">✍️</div>
+    <h3>نوشتن و خلاقیت</h3>
+    <p>برای نوشتن متن، داستان و ایده‌پردازی کمک بگیر.</p>
+   </article>
+
+   <article class="card feature">
+    <div class="feature-icon">💻</div>
+    <h3>برنامه‌نویسی</h3>
+    <p>در یادگیری کدنویسی و بررسی خطاها همراهت هستم.</p>
+   </article>
+
+   <article class="card feature">
+    <div class="feature-icon">🌐</div>
+    <h3>ترجمه و زبان</h3>
+    <p>برای ترجمه و یادگیری زبان‌های مختلف کمک بگیر.</p>
+   </article>
+
+   <article class="card feature">
+    <div class="feature-icon">📚</div>
+    <h3>یادگیری و آموزش</h3>
+    <p>موضوعات مختلف را ساده‌تر یاد بگیر و بررسی کن.</p>
+   </article>
+
+   <article class="card feature">
+    <div class="feature-icon">🧠</div>
+    <h3>تحلیل و خلاصه‌سازی</h3>
+    <p>اطلاعات و متن‌ها را تحلیل و خلاصه کن.</p>
+   </article>
+  </div>
+ </div>
 </section>
 
+<!-- اخبار -->
 <section class="section" id="news">
-  <div class="container">
-    <div class="section-title">
-      <h2>آخرین <span class="gradient-text">اخبار</span></h2>
-      <p>خبرها و اطلاعیه‌های RM CHAT</p>
-    </div>
-
-    <div class="panel news-card">
-      <div class="news-symbol">📢</div>
-      <div>
-        <h3>به‌روزرسانی‌های RM CHAT</h3>
-        <p>
-          وب‌سایت رسمی RM CHAT در حال توسعه و بهبود است.
-          اخبار مربوط به نسخه‌های جدید، امکانات و انتشار برنامه
-          از همین بخش اعلام خواهند شد.
-        </p>
-        <span class="news-tag">● اطلاعیه رسمی</span>
-      </div>
-    </div>
+ <div class="container">
+  <div class="heading">
+   <h2>آخرین <span class="gradient">اخبار</span></h2>
+   <p>اطلاعیه‌ها و خبرهای رسمی</p>
   </div>
+
+  <div class="card news">
+   <div class="news-icon">📢</div>
+   <div>
+    <h3>وب‌سایت رسمی RM CHAT</h3>
+    <p>
+     وب‌سایت RM CHAT برای معرفی برنامه، اطلاع‌رسانی
+     و انتشار اخبار و به‌روزرسانی‌ها راه‌اندازی شده است.
+     اخبار نسخه‌های جدید و زمان انتشار برنامه در این قسمت قرار می‌گیرند.
+    </p>
+    <span class="news-status">● اطلاعیه رسمی</span>
+   </div>
+  </div>
+ </div>
 </section>
 
+<!-- ارتباط -->
 <section class="section" id="contact">
-  <div class="container">
-    <div class="section-title">
-      <h2>کانال‌های <span class="gradient-text">ارتباطی</span></h2>
-      <p>برای دنبال کردن اخبار و اطلاعیه‌ها به کانال‌های ما بپیوندید</p>
-    </div>
-
-    <div class="channels">
-      <a class="panel channel"
-         href="https://rubika.ir/RMCHATKANAL"
-         target="_blank" rel="noopener">
-        <div class="channel-icon">📱</div>
-        <div>
-          <h3>کانال روبیکا</h3>
-          <p>دنبال کردن اخبار RM CHAT در روبیکا</p>
-          <span class="channel-link">ورود به کانال ←</span>
-        </div>
-      </a>
-
-      <a class="panel channel"
-         href="https://ble.ir/RMCHATKANAL"
-         target="_blank" rel="noopener">
-        <div class="channel-icon">✈️</div>
-        <div>
-          <h3>کانال بله</h3>
-          <p>دنبال کردن اخبار RM CHAT در بله</p>
-          <span class="channel-link">ورود به کانال ←</span>
-        </div>
-      </a>
-    </div>
+ <div class="container">
+  <div class="heading">
+   <h2>ارتباط با <span class="gradient">ما</span></h2>
+   <p>ما را در شبکه‌های اجتماعی دنبال کنید</p>
   </div>
+
+  <div class="contacts">
+   <a class="card contact" href="https://rubika.ir/RMCHATKANAL"
+      target="_blank" rel="noopener noreferrer">
+    <div class="contact-icon">📱</div>
+    <div>
+     <h3>روبیکا</h3>
+     <p>کانال رسمی RM CHAT در روبیکا</p>
+     <strong>ورود به کانال ←</strong>
+    </div>
+   </a>
+
+   <a class="card contact" href="https://ble.ir/RMCHATKANAL"
+      target="_blank" rel="noopener noreferrer">
+    <div class="contact-icon">✈️</div>
+    <div>
+     <h3>بله</h3>
+     <p>کانال رسمی RM CHAT در بله</p>
+     <strong>ورود به کانال ←</strong>
+    </div>
+   </a>
+  </div>
+ </div>
 </section>
 
+<!-- مایکت -->
 <section class="section" id="download">
-  <div class="container">
-    <div class="panel download">
-      <div class="download-icon">🚀</div>
-      <h2>دریافت برنامه RM CHAT</h2>
-      <p>
-        نسخه اندروید RM CHAT در حال آماده‌سازی برای انتشار است.
-        به‌زودی می‌توانید برنامه را از مایکت دریافت کنید.
-      </p>
-      <span class="coming">به‌زودی در مایکت</span>
-    </div>
+ <div class="container">
+  <div class="card download">
+   <div class="download-icon">🚀</div>
+   <h2>دریافت <span class="gradient">RM CHAT</span></h2>
+   <p>
+    نسخه اندروید RM CHAT در حال آماده‌سازی است.
+    به‌زودی می‌توانید برنامه را از مایکت دریافت کنید.
+   </p>
+   <span class="soon">به‌زودی در مایکت</span>
   </div>
+ </div>
 </section>
 
 </main>
 
 <footer>
-  <div class="container">
-    ساخته‌شده با ❤️ برای <strong>RM CHAT</strong>
-    <br>
-    تمامی حقوق محفوظ است.
-  </div>
+ <div class="container">
+  ساخته‌شده برای <b>RM CHAT</b>
+  <br>
+  تمامی حقوق محفوظ است.
+ </div>
 </footer>
 
 <script>
-/* ساعت زنده به وقت ایران */
-const clock = document.getElementById("clock");
+"use strict";
 
-function updateClock(){
-  clock.textContent = new Intl.DateTimeFormat("fa-IR",{
-    timeZone:"Asia/Tehran",
-    hour:"2-digit",
-    minute:"2-digit",
-    second:"2-digit",
-    hour12:false
+/* ساعت ایران */
+const clockElement = document.getElementById("clock");
+
+function updateIranClock(){
+ try{
+  clockElement.textContent = new Intl.DateTimeFormat("fa-IR",{
+   timeZone:"Asia/Tehran",
+   hour:"2-digit",
+   minute:"2-digit",
+   second:"2-digit",
+   hour12:false
   }).format(new Date());
+ }catch(error){
+  clockElement.textContent = "--:--:--";
+ }
 }
 
-updateClock();
-setInterval(updateClock,1000);
+updateIranClock();
+setInterval(updateIranClock,1000);
 
 
-/* پس‌زمینه ماتریکس رنگی و آرام */
-const canvas = document.getElementById("matrix");
-const ctx = canvas.getContext("2d", {alpha:true});
+/* ماتریکس رنگی */
+(function(){
+ const canvas = document.getElementById("matrix");
+ const ctx = canvas.getContext("2d");
 
-const letters =
-"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789ابتثجحخدذرزسشصضطظعغفقکلمنوهی";
+ if(!ctx) return;
 
-const colors = [
+ const symbols =
+ "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789ابتثجحخدذرزسشصضطظعغفقکلمنوهی";
+
+ const colors = [
   "#00e5ff",
   "#a855f7",
   "#ff4da6",
   "#00f5a0",
   "#ffb000",
-  "#5b8cff"
-];
+  "#5b8cff",
+  "#ff6b35"
+ ];
 
-let fontSize = 16;
-let columns = 0;
-let drops = [];
-let columnColors = [];
-let animationFrame = null;
+ const reducedMotion =
+  window.matchMedia &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function resizeMatrix(){
-  const ratio = Math.min(window.devicePixelRatio || 1,1.5);
+ let width = 0;
+ let height = 0;
+ let ratio = 1;
+ let fontSize = 17;
+ let columns = 0;
+ let drops = [];
+ let hues = [];
+ let lastFrame = 0;
+ let running = true;
 
-  canvas.width = Math.floor(window.innerWidth * ratio);
-  canvas.height = Math.floor(window.innerHeight * ratio);
+ function resize(){
+  ratio = Math.min(window.devicePixelRatio || 1,1.5);
+  width = window.innerWidth;
+  height = window.innerHeight;
 
-  canvas.style.width = window.innerWidth + "px";
-  canvas.style.height = window.innerHeight + "px";
+  canvas.width = Math.floor(width * ratio);
+  canvas.height = Math.floor(height * ratio);
+  canvas.style.width = width + "px";
+  canvas.style.height = height + "px";
 
   ctx.setTransform(ratio,0,0,ratio,0,0);
 
-  columns = Math.ceil(window.innerWidth / fontSize);
-
+  columns = Math.ceil(width / fontSize);
   drops = [];
-  columnColors = [];
+  hues = [];
 
   for(let i=0;i<columns;i++){
-    drops[i] = Math.random() * -40;
-    columnColors[i] = colors[Math.floor(Math.random()*colors.length)];
+   drops[i] = Math.random() * -35;
+   hues[i] = colors[Math.floor(Math.random()*colors.length)];
   }
-}
+ }
 
-function drawMatrix(){
-  ctx.fillStyle = "rgba(8,9,20,0.085)";
-  ctx.fillRect(0,0,window.innerWidth,window.innerHeight);
+ function draw(timestamp){
+  if(!running) return;
+
+  if(document.hidden){
+   requestAnimationFrame(draw);
+   return;
+  }
+
+  if(timestamp-lastFrame < 45){
+   requestAnimationFrame(draw);
+   return;
+  }
+
+  lastFrame = timestamp;
+
+  ctx.fillStyle = "rgba(7,9,20,0.11)";
+  ctx.fillRect(0,0,width,height);
 
   ctx.font = fontSize + "px monospace";
 
   for(let i=0;i<columns;i++){
-    const char = letters[Math.floor(Math.random()*letters.length)];
-    const x = i * fontSize;
-    const y = drops[i] * fontSize;
+   const symbol = symbols.charAt(
+    Math.floor(Math.random()*symbols.length)
+   );
 
-    ctx.fillStyle = columnColors[i];
-    ctx.globalAlpha = 0.65 + Math.random()*0.3;
-    ctx.fillText(char,x,y);
-    ctx.globalAlpha = 1;
+   const x = i * fontSize;
+   const y = drops[i] * fontSize;
 
-    if(y > window.innerHeight && Math.random() > 0.985){
-      drops[i] = 0;
-      columnColors[i] = colors[Math.floor(Math.random()*colors.length)];
-    }
+   ctx.fillStyle = hues[i];
+   ctx.globalAlpha = 0.55 + Math.random()*0.35;
+   ctx.fillText(symbol,x,y);
+   ctx.globalAlpha = 1;
 
-    drops[i] += 0.22;
+   if(y > height && Math.random() > 0.985){
+    drops[i] = -Math.random()*15;
+    hues[i] = colors[Math.floor(Math.random()*colors.length)];
+   }
+
+   drops[i] += 0.19;
   }
 
-  animationFrame = requestAnimationFrame(drawMatrix);
-}
+  requestAnimationFrame(draw);
+ }
 
-resizeMatrix();
-drawMatrix();
+ resize();
 
-let resizeTimer;
+ if(!reducedMotion){
+  requestAnimationFrame(draw);
+ }else{
+  ctx.clearRect(0,0,width,height);
+ }
 
-window.addEventListener("resize",()=>{
-  clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(resizeMatrix,180);
-});
+ let resizeTimeout;
+
+ window.addEventListener("resize",()=>{
+  clearTimeout(resizeTimeout);
+  resizeTimeout = setTimeout(()=>{
+   resize();
+  },150);
+ });
+
+ document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden && !reducedMotion){
+   lastFrame = 0;
+  }
+ });
+})();
 </script>
 
 </body>
