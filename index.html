@@ -16,6 +16,7 @@ body{background:var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif
 #matrix{position:fixed;inset:0;width:100%;height:100%;z-index:-3;pointer-events:none}
 body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 10% 10%,rgba(0,229,255,.13),transparent 40%),radial-gradient(ellipse at 90% 25%,rgba(168,85,247,.13),transparent 40%),radial-gradient(ellipse at 50% 90%,rgba(255,77,166,.08),transparent 45%),rgba(7,9,20,.78)}
 a{text-decoration:none;color:inherit}
+button,input,textarea{font-family:inherit}
 .container{width:min(1120px,92%);margin:auto}
 
 header{position:sticky;top:0;z-index:50;background:rgba(7,9,20,.86);border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}
@@ -25,7 +26,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(7,9,20,.86);border-botto
 nav{display:flex;gap:19px}
 nav a{font-size:12px;color:var(--muted);transition:.25s}
 nav a:hover{color:var(--cyan)}
-.ai{border:1px solid rgba(0,229,255,.4);background:rgba(0,229,255,.08);color:var(--cyan);border-radius:12px;padding:7px 12px;font-family:inherit;font-size:11px;text-align:center}
+.ai{border:1px solid rgba(0,229,255,.4);background:rgba(0,229,255,.08);color:var(--cyan);border-radius:12px;padding:7px 12px;font-size:11px;text-align:center}
 .ai span{display:block;color:#c6a5ff;font-size:10px}
 
 .hero{min-height:650px;display:flex;align-items:center;justify-content:center;text-align:center;padding:80px 0}
@@ -79,44 +80,73 @@ section{scroll-margin-top:90px}
 .download h2{font-size:27px}
 .download p{font-size:13px;color:var(--muted);margin:12px auto 22px}
 .download-options{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:28px}
-.download-option{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:125px;padding:18px;border-radius:19px;font-family:inherit;font-size:14px;font-weight:bold;transition:.3s}
+.download-option{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:125px;padding:18px;border-radius:19px;font-size:14px;font-weight:bold;transition:.3s}
 .download-option:hover{transform:translateY(-5px)}
 .download-option .option-icon{font-size:32px}
 .apk-option{color:#00f5a0;border:1px solid rgba(0,245,160,.45);background:linear-gradient(135deg,rgba(0,245,160,.13),rgba(0,229,255,.08));box-shadow:0 0 22px rgba(0,245,160,.12)}
 .myket-option{color:#bba2ff;border:1px solid rgba(168,85,247,.4);background:linear-gradient(135deg,rgba(168,85,247,.15),rgba(255,77,166,.08));opacity:.8;cursor:default}
 .option-label{font-size:11px;font-weight:normal;color:var(--muted)}
 
-/* دکمه دایره‌ای پشتیبانی RM CHAT */
+/* دکمه پشتیبانی */
 .support-button{
-position:fixed;
-bottom:22px;
-right:18px;
-z-index:9999;
-width:70px;
-height:70px;
-border-radius:50%;
-display:flex;
-align-items:center;
-justify-content:center;
+position:fixed;bottom:22px;right:18px;z-index:9999;
+width:70px;height:70px;border-radius:50%;
+display:flex;align-items:center;justify-content:center;
 background:linear-gradient(135deg,#00e5ff,#7c3aed);
 border:2px solid rgba(255,255,255,.3);
 box-shadow:0 0 20px rgba(0,229,255,.5);
-transition:.3s;
-overflow:hidden;
+transition:.3s;overflow:hidden;cursor:pointer
 }
-.support-button:hover{
-transform:scale(1.12);
-box-shadow:0 0 32px #00e5ff;
-}
+.support-button:hover{transform:scale(1.12);box-shadow:0 0 32px #00e5ff}
 .support-button svg{width:53px;height:53px;display:block}
-.support-button:after{
-content:"";
-position:absolute;
-inset:5px;
-border:1px solid rgba(255,255,255,.2);
-border-radius:50%;
-pointer-events:none;
+.support-button:after{content:"";position:absolute;inset:5px;border:1px solid rgba(255,255,255,.2);border-radius:50%;pointer-events:none}
+
+/* صفحه ارسال ایمیل */
+.mail-overlay{
+position:fixed;inset:0;z-index:10000;
+display:none;align-items:center;justify-content:center;
+padding:18px;background:rgba(2,4,14,.82);
+backdrop-filter:blur(12px);
 }
+.mail-overlay.show{display:flex}
+.mail-panel{
+width:min(520px,100%);max-height:90vh;overflow-y:auto;
+background:rgba(17,21,42,.97);
+border:1px solid rgba(0,229,255,.35);
+border-radius:23px;padding:23px;
+box-shadow:0 0 45px rgba(0,229,255,.13),0 20px 70px rgba(0,0,0,.5);
+animation:mailOpen .25s ease;
+}
+@keyframes mailOpen{from{opacity:0;transform:translateY(15px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.mail-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.mail-title{display:flex;align-items:center;gap:12px}
+.mail-avatar{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,rgba(0,229,255,.18),rgba(168,85,247,.25));font-size:25px}
+.mail-title h2{font-size:18px}
+.mail-title p{font-size:11px;color:var(--muted)}
+.mail-close{width:36px;height:36px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.05);color:white;font-size:21px;cursor:pointer}
+.mail-label{display:block;font-size:12px;color:#c5cbe0;margin:14px 0 7px}
+.mail-input,.mail-textarea{
+width:100%;border:1px solid rgba(255,255,255,.12);
+border-radius:13px;background:rgba(7,9,20,.75);
+color:white;padding:13px 14px;font-size:13px;outline:none;
+transition:.2s;
+}
+.mail-input:focus,.mail-textarea:focus{border-color:var(--cyan);box-shadow:0 0 15px rgba(0,229,255,.1)}
+.mail-input[readonly]{color:var(--cyan);direction:ltr;text-align:left}
+.mail-textarea{min-height:150px;resize:vertical;line-height:1.9}
+.mail-send{
+width:100%;margin-top:17px;padding:13px;border:0;border-radius:13px;
+background:linear-gradient(100deg,var(--cyan),#9c7aff);
+color:#06101a;font-weight:bold;font-size:14px;cursor:pointer;
+box-shadow:0 0 20px rgba(0,229,255,.17);transition:.2s;
+}
+.mail-send:hover{transform:translateY(-2px);box-shadow:0 0 25px rgba(0,229,255,.35)}
+.mail-send:disabled{opacity:.55;cursor:wait;transform:none}
+.mail-note{font-size:10px;color:var(--muted);text-align:center;margin-top:12px}
+.mail-status{display:none;margin-top:13px;padding:10px;border-radius:11px;font-size:12px;text-align:center}
+.mail-status.show{display:block}
+.mail-status.success{background:rgba(0,245,160,.1);border:1px solid rgba(0,245,160,.3);color:var(--green)}
+.mail-status.error{background:rgba(255,77,166,.1);border:1px solid rgba(255,77,166,.3);color:#ff91bd}
 
 footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--muted);font-size:12px}
 footer b{color:var(--cyan)}
@@ -138,6 +168,7 @@ nav{display:none}
 .download-options{grid-template-columns:1fr}
 .support-button{width:64px;height:64px;bottom:15px;right:12px}
 .support-button svg{width:49px;height:49px}
+.mail-panel{padding:18px}
 }
 @media(prefers-reduced-motion:reduce){
 *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -163,7 +194,6 @@ nav{display:none}
 </header>
 
 <main>
-
 <section class="hero container" id="home">
 <div class="hero-content">
 <span class="pill">دستیار هوشمند فارسی</span>
@@ -203,36 +233,12 @@ nav{display:none}
 <p>ابزارهایی برای فکر کردن و پیشرفت</p>
 </div>
 <div class="features">
-<article class="card feature">
-<div class="feature-icon">💬</div>
-<h3>پاسخ به سؤالات</h3>
-<p>پرسش‌هایت را مطرح کن و پاسخ‌های کاربردی دریافت کن.</p>
-</article>
-<article class="card feature">
-<div class="feature-icon">✍️</div>
-<h3>نوشتن و خلاقیت</h3>
-<p>برای نوشتن متن، داستان و ایده‌پردازی کمک بگیر.</p>
-</article>
-<article class="card feature">
-<div class="feature-icon">💻</div>
-<h3>برنامه‌نویسی</h3>
-<p>در یادگیری کدنویسی و بررسی خطاها همراهت هستم.</p>
-</article>
-<article class="card feature">
-<div class="feature-icon">🌐</div>
-<h3>ترجمه و زبان</h3>
-<p>برای ترجمه و یادگیری زبان‌های مختلف کمک بگیر.</p>
-</article>
-<article class="card feature">
-<div class="feature-icon">📚</div>
-<h3>یادگیری و آموزش</h3>
-<p>موضوعات مختلف را ساده‌تر یاد بگیر و بررسی کن.</p>
-</article>
-<article class="card feature">
-<div class="feature-icon">🧠</div>
-<h3>تحلیل و خلاصه‌سازی</h3>
-<p>اطلاعات و متن‌ها را تحلیل و خلاصه کن.</p>
-</article>
+<article class="card feature"><div class="feature-icon">💬</div><h3>پاسخ به سؤالات</h3><p>پرسش‌هایت را مطرح کن و پاسخ‌های کاربردی دریافت کن.</p></article>
+<article class="card feature"><div class="feature-icon">✍️</div><h3>نوشتن و خلاقیت</h3><p>برای نوشتن متن، داستان و ایده‌پردازی کمک بگیر.</p></article>
+<article class="card feature"><div class="feature-icon">💻</div><h3>برنامه‌نویسی</h3><p>در یادگیری کدنویسی و بررسی خطاها همراهت هستم.</p></article>
+<article class="card feature"><div class="feature-icon">🌐</div><h3>ترجمه و زبان</h3><p>برای ترجمه و یادگیری زبان‌های مختلف کمک بگیر.</p></article>
+<article class="card feature"><div class="feature-icon">📚</div><h3>یادگیری و آموزش</h3><p>موضوعات مختلف را ساده‌تر یاد بگیر و بررسی کن.</p></article>
+<article class="card feature"><div class="feature-icon">🧠</div><h3>تحلیل و خلاصه‌سازی</h3><p>اطلاعات و متن‌ها را تحلیل و خلاصه کن.</p></article>
 </div>
 </div>
 </section>
@@ -263,19 +269,11 @@ nav{display:none}
 <div class="contacts">
 <a class="card contact" href="https://rubika.ir/RMCHATKANAL" target="_blank" rel="noopener noreferrer">
 <div class="contact-icon">📱</div>
-<div>
-<h3>روبیکا</h3>
-<p>کانال رسمی RM CHAT در روبیکا</p>
-<strong>ورود به کانال ←</strong>
-</div>
+<div><h3>روبیکا</h3><p>کانال رسمی RM CHAT در روبیکا</p><strong>ورود به کانال ←</strong></div>
 </a>
 <a class="card contact" href="https://ble.ir/RMCHATKANAL" target="_blank" rel="noopener noreferrer">
 <div class="contact-icon">✈️</div>
-<div>
-<h3>بله</h3>
-<p>کانال رسمی RM CHAT در بله</p>
-<strong>ورود به کانال ←</strong>
-</div>
+<div><h3>بله</h3><p>کانال رسمی RM CHAT در بله</p><strong>ورود به کانال ←</strong></div>
 </a>
 </div>
 </div>
@@ -289,63 +287,62 @@ nav{display:none}
 <p>نسخه اندروید RM CHAT آماده دریافت است. روش دریافت موردنظرت را انتخاب کن.</p>
 <div class="download-options">
 <a class="download-option apk-option" href="./RM%20CA_1.apk" download="RM-CHAT.apk">
-<span class="option-icon">📥</span>
-<span>دریافت فایل APK</span>
-<span class="option-label">دانلود مستقیم برنامه</span>
+<span class="option-icon">📥</span><span>دریافت فایل APK</span><span class="option-label">دانلود مستقیم برنامه</span>
 </a>
 <div class="download-option myket-option" aria-disabled="true">
-<span class="option-icon">🏪</span>
-<span>دریافت از مایکت</span>
-<span class="option-label">به‌زودی منتشر می‌شود</span>
+<span class="option-icon">🏪</span><span>دریافت از مایکت</span><span class="option-label">به‌زودی منتشر می‌شود</span>
 </div>
 </div>
 </div>
 </div>
 </section>
-
 </main>
 
-<!-- دکمه پشتیبانی دایره‌ای با کارمند هدست‌دار -->
-<a class="support-button"
-href="https://mail.google.com/mail/?view=cm&fs=1&to=arpysyty049%40gmail.com&su=%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D9%BE%D8%B4%D8%AA%DB%8C%D8%A8%D8%A7%D9%86%DB%8C%20RM%20CHAT"
-target="_blank"
-rel="noopener noreferrer"
-aria-label="پشتیبانی RM CHAT"
-title="پشتیبانی RM CHAT">
-
+<!-- دکمه پشتیبانی مردانه -->
+<button class="support-button" id="supportOpen" type="button" aria-label="باز کردن پشتیبانی" title="پشتیبانی RM CHAT">
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none">
 <circle cx="50" cy="50" r="47" fill="#071426"/>
-
-<!-- هدست بالای سر -->
-<path d="M22 48V42C22 25 34 14 50 14C66 14 78 25 78 42V48"
-stroke="#00E5FF" stroke-width="7" stroke-linecap="round"/>
-
-<!-- گوشی‌های هدست -->
+<path d="M22 48V42C22 25 34 14 50 14C66 14 78 25 78 42V48" stroke="#00E5FF" stroke-width="7" stroke-linecap="round"/>
 <path d="M22 43H29V65H25C21 65 18 62 18 58V50C18 46 20 43 22 43Z" fill="#A855F7"/>
 <path d="M78 43H71V65H75C79 65 82 62 82 58V50C82 46 80 43 78 43Z" fill="#A855F7"/>
-
-<!-- صورت کارمند -->
 <circle cx="50" cy="44" r="19" fill="#F0B98B"/>
-
-<!-- مو -->
 <path d="M31 40C31 25 40 19 51 19C64 19 70 29 69 40C63 34 56 32 48 32C42 37 37 39 31 40Z" fill="#17243B"/>
-
-<!-- چشم‌ها -->
 <path d="M40 46H44M56 46H60" stroke="#17243B" stroke-width="3" stroke-linecap="round"/>
-
-<!-- لبخند -->
 <path d="M44 55C48 59 53 59 57 55" stroke="#17243B" stroke-width="2.5" stroke-linecap="round"/>
-
-<!-- میکروفون جلوی دهان -->
 <path d="M77 62C77 71 69 73 60 73" stroke="#00E5FF" stroke-width="3.5" stroke-linecap="round"/>
 <circle cx="58" cy="73" r="4" fill="#00E5FF"/>
-
-<!-- لباس کارمند -->
 <path d="M29 94C31 78 39 69 50 69C61 69 69 78 71 94" fill="#A855F7"/>
 <path d="M43 72L50 81L57 72" stroke="#00E5FF" stroke-width="2.5"/>
-
 </svg>
-</a>
+</button>
+
+<!-- فرم ایمیل داخل سایت -->
+<div class="mail-overlay" id="mailOverlay" aria-hidden="true">
+<div class="mail-panel" role="dialog" aria-modal="true" aria-labelledby="mailHeading">
+<div class="mail-header">
+<div class="mail-title">
+<div class="mail-avatar">✉️</div>
+<div><h2 id="mailHeading">پشتیبانی RM CHAT</h2><p>ارسال پیام به تیم پشتیبانی</p></div>
+</div>
+<button class="mail-close" id="supportClose" type="button" aria-label="بستن">×</button>
+</div>
+
+<form id="supportForm">
+<label class="mail-label" for="recipient">گیرنده</label>
+<input class="mail-input" id="recipient" value="arpysyty049@gmail.com" readonly>
+
+<label class="mail-label" for="mailSubject">موضوع</label>
+<input class="mail-input" id="mailSubject" name="subject" value="درخواست پشتیبانی RM CHAT" required maxlength="120">
+
+<label class="mail-label" for="mailMessage">متن پیام</label>
+<textarea class="mail-textarea" id="mailMessage" name="message" placeholder="پیام خود را اینجا بنویسید..." required maxlength="5000"></textarea>
+
+<button class="mail-send" id="mailSend" type="submit">ارسال پیام ✉️</button>
+<div class="mail-status" id="mailStatus" role="status"></div>
+<p class="mail-note">پیام شما برای پشتیبانی RM CHAT ارسال می‌شود.</p>
+</form>
+</div>
+</div>
 
 <footer>
 <div class="container">
@@ -373,7 +370,6 @@ hour12:false
 clockElement.textContent="--:--:--";
 }
 }
-
 updateIranClock();
 setInterval(updateIranClock,1000);
 
@@ -386,31 +382,20 @@ if(!ctx)return;
 const symbols="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789ابتثجحخدذرزسشصضطظعغفقکلمنوهی";
 const colors=["#00e5ff","#a855f7","#ff4da6","#00f5a0","#ffb000","#5b8cff","#ff6b35"];
 const reducedMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-let width=0;
-let height=0;
-let ratio=1;
-let fontSize=17;
-let columns=0;
-let drops=[];
-let hues=[];
-let lastFrame=0;
+let width=0,height=0,ratio=1,fontSize=17,columns=0,drops=[],hues=[],lastFrame=0;
 
 function resize(){
 ratio=Math.min(window.devicePixelRatio||1,1.5);
 width=window.innerWidth;
 height=window.innerHeight;
-
 canvas.width=Math.floor(width*ratio);
 canvas.height=Math.floor(height*ratio);
 canvas.style.width=width+"px";
 canvas.style.height=height+"px";
-
 ctx.setTransform(ratio,0,0,ratio,0,0);
 columns=Math.ceil(width/fontSize);
 drops=[];
 hues=[];
-
 for(let i=0;i<columns;i++){
 drops[i]=Math.random()*-35;
 hues[i]=colors[Math.floor(Math.random()*colors.length)];
@@ -418,16 +403,8 @@ hues[i]=colors[Math.floor(Math.random()*colors.length)];
 }
 
 function draw(timestamp){
-if(document.hidden){
-requestAnimationFrame(draw);
-return;
-}
-
-if(timestamp-lastFrame<45){
-requestAnimationFrame(draw);
-return;
-}
-
+if(document.hidden){requestAnimationFrame(draw);return}
+if(timestamp-lastFrame<45){requestAnimationFrame(draw);return}
 lastFrame=timestamp;
 ctx.fillStyle="rgba(7,9,20,0.11)";
 ctx.fillRect(0,0,width,height);
@@ -437,46 +414,115 @@ for(let i=0;i<columns;i++){
 const symbol=symbols.charAt(Math.floor(Math.random()*symbols.length));
 const x=i*fontSize;
 const y=drops[i]*fontSize;
-
 ctx.fillStyle=hues[i];
 ctx.globalAlpha=0.55+Math.random()*0.35;
 ctx.fillText(symbol,x,y);
 ctx.globalAlpha=1;
-
 if(y>height&&Math.random()>0.985){
 drops[i]=-Math.random()*15;
 hues[i]=colors[Math.floor(Math.random()*colors.length)];
 }
-
 drops[i]+=0.19;
 }
-
 requestAnimationFrame(draw);
 }
 
 resize();
-
-if(!reducedMotion){
-requestAnimationFrame(draw);
-}else{
-ctx.clearRect(0,0,width,height);
-}
+if(!reducedMotion)requestAnimationFrame(draw);
+else ctx.clearRect(0,0,width,height);
 
 let resizeTimeout;
-
 window.addEventListener("resize",()=>{
 clearTimeout(resizeTimeout);
 resizeTimeout=setTimeout(resize,150);
 });
+})();
 
-document.addEventListener("visibilitychange",()=>{
-if(!document.hidden&&!reducedMotion){
-lastFrame=0;
+/* باز و بسته کردن فرم پشتیبانی */
+const overlay=document.getElementById("mailOverlay");
+const openButton=document.getElementById("supportOpen");
+const closeButton=document.getElementById("supportClose");
+const messageBox=document.getElementById("mailMessage");
+const statusBox=document.getElementById("mailStatus");
+
+function openSupport(){
+overlay.classList.add("show");
+overlay.setAttribute("aria-hidden","false");
+document.body.style.overflow="hidden";
+setTimeout(()=>messageBox.focus(),150);
+}
+function closeSupport(){
+overlay.classList.remove("show");
+overlay.setAttribute("aria-hidden","true");
+document.body.style.overflow="";
+}
+openButton.addEventListener("click",openSupport);
+closeButton.addEventListener("click",closeSupport);
+overlay.addEventListener("click",event=>{
+if(event.target===overlay)closeSupport();
+});
+document.addEventListener("keydown",event=>{
+if(event.key==="Escape"&&overlay.classList.contains("show"))closeSupport();
+});
+
+/* ارسال ایمیل از داخل صفحه با FormSubmit */
+const supportForm=document.getElementById("supportForm");
+const sendButton=document.getElementById("mailSend");
+
+supportForm.addEventListener("submit",async function(event){
+event.preventDefault();
+
+const subject=document.getElementById("mailSubject").value.trim();
+const message=messageBox.value.trim();
+
+if(!subject||!message){
+showStatus("لطفاً موضوع و متن پیام را کامل کنید.","error");
+return;
+}
+
+sendButton.disabled=true;
+sendButton.textContent="در حال ارسال...";
+statusBox.className="mail-status";
+statusBox.textContent="";
+
+try{
+const response=await fetch("https://formsubmit.co/ajax/arpysyty049@gmail.com",{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"Accept":"application/json"
+},
+body:JSON.stringify({
+name:"کاربر سایت RM CHAT",
+email:"noreply@rmchatweb.com",
+_subject:subject,
+message:message,
+_template:"table",
+_captcha:"false"
+})
+});
+
+const result=await response.json();
+
+if(response.ok&&result.success==="true"){
+showStatus("پیام شما با موفقیت ارسال شد. ممنون از ارتباط شما!","success");
+supportForm.reset();
+document.getElementById("mailSubject").value="درخواست پشتیبانی RM CHAT";
+}else{
+showStatus("ارسال انجام نشد. ممکن است ایمیل مقصد هنوز در FormSubmit تأیید نشده باشد.","error");
+}
+}catch(error){
+showStatus("ارتباط با سرویس ارسال ایمیل برقرار نشد. اینترنت را بررسی کنید.","error");
+}finally{
+sendButton.disabled=false;
+sendButton.textContent="ارسال پیام ✉️";
 }
 });
 
-})();
+function showStatus(message,type){
+statusBox.textContent=message;
+statusBox.className="mail-status show "+type;
+}
 </script>
-
 </body>
 </html>
