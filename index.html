@@ -1,5 +1,4 @@
-
-<!DOCTYPE html>
+html = r'''<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -264,6 +263,49 @@ section{scroll-margin-top:90px}
  color:var(--green);
  font-size:13px;
 }
+
+/* DOWNLOAD OPTIONS - added */
+.download-options{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:15px;
+ margin-top:28px;
+}
+.download-option{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+ min-height:125px;
+ padding:18px;
+ border-radius:19px;
+ font-family:inherit;
+ font-size:14px;
+ font-weight:bold;
+ transition:.3s;
+}
+.download-option:hover{transform:translateY(-5px)}
+.download-option .option-icon{font-size:32px}
+.apk-option{
+ color:#00f5a0;
+ border:1px solid rgba(0,245,160,.45);
+ background:linear-gradient(135deg,rgba(0,245,160,.13),rgba(0,229,255,.08));
+ box-shadow:0 0 22px rgba(0,245,160,.12);
+}
+.myket-option{
+ color:#bba2ff;
+ border:1px solid rgba(168,85,247,.4);
+ background:linear-gradient(135deg,rgba(168,85,247,.15),rgba(255,77,166,.08));
+ opacity:.8;
+ cursor:default;
+}
+.option-label{
+ font-size:11px;
+ font-weight:normal;
+ color:var(--muted);
+}
+
 footer{
  border-top:1px solid var(--line);
  padding:28px 0;
@@ -287,6 +329,7 @@ footer b{color:var(--cyan)}
  .features,.contacts{grid-template-columns:1fr}
  .section{padding:60px 0}
  .card{padding:21px}
+ .download-options{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{
@@ -481,17 +524,35 @@ footer b{color:var(--cyan)}
  </div>
 </section>
 
-<!-- مایکت -->
+<!-- دریافت برنامه -->
 <section class="section" id="download">
  <div class="container">
   <div class="card download">
    <div class="download-icon">🚀</div>
    <h2>دریافت <span class="gradient">RM CHAT</span></h2>
    <p>
-    نسخه اندروید RM CHAT در حال آماده‌سازی است.
-    به‌زودی می‌توانید برنامه را از مایکت دریافت کنید.
+    نسخه اندروید RM CHAT آماده دریافت است.
+    روش دریافت موردنظرت را انتخاب کن.
    </p>
-   <span class="soon">به‌زودی در مایکت</span>
+
+   <div class="download-options">
+
+    <a class="download-option apk-option"
+       href="./RM%20CA_1.apk"
+       download="RM-CHAT.apk">
+     <span class="option-icon">📥</span>
+     <span>دریافت فایل APK</span>
+     <span class="option-label">دانلود مستقیم برنامه</span>
+    </a>
+
+    <div class="download-option myket-option"
+         aria-disabled="true">
+     <span class="option-icon">🏪</span>
+     <span>دریافت از مایکت</span>
+     <span class="option-label">به‌زودی منتشر می‌شود</span>
+    </div>
+
+   </div>
   </div>
  </div>
 </section>
@@ -657,3 +718,8 @@ setInterval(updateIranClock,1000);
 
 </body>
 </html>
+'''
+path = "/mnt/data/index.html"
+with open(path, "w", encoding="utf-8") as f:
+    f.write(html)
+print(path, len(html), "bytes")
